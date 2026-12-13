@@ -1,0 +1,45 @@
+{
+  "schema": "forensicbridge.ground-truth.v1",
+  "description": "Labeled ground truth for a small, representative evaluation suite. Expected values are the independently known-correct answers (upstream fixture references and the documented EVTX-ATTACK-SAMPLES incident), not values read back from this tool. The scorer in scripts/evaluate-ground-truth.py measures the tool against these labels and records precision/recall and exact-match accuracy.",
+  "fixtures": [
+    {
+      "name": "kerberos_pwd_spray_4771",
+      "role": "attack",
+      "incident": "Kerberos password-spray against THREEBEESCO.COM from 172.16.66.1, followed by a Security log clear (anti-forensics).",
+      "path": "kerberos_pwd_spray_4771.evtx",
+      "sha256": "4a0a1c7132e216dbc704c806e9429df9ae3ac00485d5238e50c776e3099ae11d",
+      "parser": "evtx",
+      "expected_total_records": 12,
+      "expected_event_distribution": {"1102": 1, "4768": 9, "4771": 2},
+      "expected_timeline_events": 12,
+      "expected_logon_sequences": 0,
+      "key_events": [
+        {"label": "security_log_cleared", "event_id": 1102, "event_record_id": 887106, "significance": "anti-forensics"},
+        {"label": "kerberos_preauth_fail_admin", "event_id": 4771, "event_record_id": 887114, "match_text": ["Administrator", "172.16.66.1", "0x18"], "significance": "password-spray attempt"},
+        {"label": "kerberos_preauth_fail_backdoor", "event_id": 4771, "event_record_id": 887115, "match_text": ["172.16.66.1", "0x18"], "significance": "password-spray attempt"}
+      ]
+    },
+    {
+      "name": "kernel_pnp",
+      "role": "benign_baseline",
+      "incident": "Benign Windows kernel Plug-and-Play event log (upstream DFIR-OGRE plugin fixture); no security logon activity.",
+      "path": "windows/tests/data/evtx/kernel_pnp.evtx",
+      "sha256": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab",
+      "parser": "evtx",
+      "expected_total_records": 123,
+      "expected_logon_sequences": 0,
+      "key_events": []
+    },
+    {
+      "name": "security_windows",
+      "role": "logon_analysis",
+      "incident": "Public Windows Security log with successful interactive logons and no failed-then-success brute-force pattern.",
+      "path": "security.evtx",
+      "sha256": "5f29a03cf8c1b4bfbd82c4074ccc81ecfe85d7ee15375afc352ed5025c9a4d8d",
+      "parser": "evtx",
+      "expected_total_records": 2261,
+      "expected_logon_sequences": 0,
+      "key_events": []
+    }
+  ]
+}

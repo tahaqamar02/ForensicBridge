@@ -1,0 +1,12 @@
+{
+  "schema": "forensicbridge.clean-docker-browser.v1",
+  "pages_rendered": 10,
+  "cross_case_evidence_navigation": true,
+  "cross_case_artifact_navigation": true,
+  "record_inspector_opened": true,
+  "desktop_body_overflow": false,
+  "mobile_search_body_overflow": false,
+  "script_errors": [],
+  "http_5xx": [],
+  "passed": true
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "forensicbridge.docker-no-model.v1",
+  "model_credential_configured": false,
+  "transport": "api",
+  "mcp_tools_discovered": null,
+  "parser_status": "completed",
+  "record_count": 123,
+  "expected_record_count": 1,
+  "expected_timestamp_found": true,
+  "evidence_hash_match": true,
+  "audit_chain_valid": true,
+  "fixture_sha256": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab",
+  "note": "One public fixture does not establish general parser compatibility.",
+  "passed": true
+}

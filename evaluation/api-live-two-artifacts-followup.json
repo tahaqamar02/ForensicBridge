@@ -1,0 +1,162 @@
+{
+  "schema": "forensicbridge.api-investigation.v1",
+  "recorded_at": "2026-11-27T10:43:33.378505+00:00",
+  "fixture_sha256": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab",
+  "elapsed_seconds": 40.239967850999165,
+  "status": "awaiting_review",
+  "error": null,
+  "summary": "No processing runs have been executed for either the EVTX or Prefetch artifacts in this case. Searches across all data types (EVTX, Prefetch, and generic) returned zero parsed records. Therefore, the requested information—event ID and timestamp for EVTX record 1, and executable name with run count from the Prefetch file—cannot be retrieved from parsed results.",
+  "agent_assessment": {
+    "tool_requests": [
+      {
+        "tool": "list_case_evidence",
+        "purpose": "planning inventory"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request",
+        "event_filters": {
+          "event_record_number": 1
+        },
+        "search_parameters": {},
+        "search_result": {
+          "is_error": false,
+          "record_count": 0,
+          "truncated": false,
+          "next_offset": null
+        }
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request",
+        "event_filters": {},
+        "search_parameters": {
+          "query": "event_record_number 1",
+          "data_type": "evtx"
+        },
+        "search_result": {
+          "is_error": false,
+          "record_count": 0,
+          "truncated": false,
+          "next_offset": null
+        }
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request",
+        "event_filters": {},
+        "search_parameters": {
+          "data_type": "evtx",
+          "host": "evaluation-host"
+        },
+        "search_result": {
+          "is_error": false,
+          "record_count": 0,
+          "truncated": false,
+          "next_offset": null
+        }
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request",
+        "event_filters": {},
+        "search_parameters": {
+          "data_type": "evtx"
+        },
+        "search_result": {
+          "is_error": false,
+          "record_count": 0,
+          "truncated": false,
+          "next_offset": null
+        }
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request",
+        "event_filters": {},
+        "search_parameters": {
+          "data_type": "prefetch",
+          "host": "evaluation-host"
+        },
+        "search_result": {
+          "is_error": false,
+          "record_count": 0,
+          "truncated": false,
+          "next_offset": null
+        }
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request",
+        "event_filters": {},
+        "search_parameters": {
+          "data_type": "prefetch"
+        },
+        "search_result": {
+          "is_error": false,
+          "record_count": 0,
+          "truncated": false,
+          "next_offset": null
+        }
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request",
+        "event_filters": {},
+        "search_parameters": {},
+        "search_result": {
+          "is_error": false,
+          "record_count": 0,
+          "truncated": false,
+          "next_offset": null
+        }
+      },
+      {
+        "tool": "list_processing_runs",
+        "purpose": "model request"
+      }
+    ],
+    "successful_parser_calls": 0,
+    "tool_rejections": 0,
+    "candidate_findings": 1,
+    "rejected_findings": 0,
+    "expected_record_reference_delivered": false,
+    "expected_record_cited_in_candidate": false,
+    "review_candidates": [
+      {
+        "evidence_ids": [
+          "4946bf0f-dbb2-4143-aa54-bbe54fe0e8e2",
+          "9599aa7b-1563-46f9-b524-54b91ac7216b"
+        ],
+        "narrative": "Both artifacts (kernel_pnp.evtx and CMD.EXE-6D6290C5.pf) are present in the case inventory, but no processing runs exist for either. The EVTX parser and Prefetch parser have not been executed, so no parsed records are available for querying.",
+        "record_ids": [],
+        "title": "Processing status for approved artifacts"
+      }
+    ],
+    "review_records": [],
+    "note": "Citation is not proof that the narrative is accurate or supported; human review is required."
+  },
+  "final_synthesis_requested": true,
+  "report_review": "pending",
+  "report_includes_run": true,
+  "report_includes_candidate": true,
+  "json_export_matches_run": true,
+  "pdf_contains_run_id": true,
+  "pdf_bytes": 55575,
+  "evidence_hash_match": true,
+  "audit_chain_valid": true,
+  "limitations": [
+    "Two independently sourced public fixtures do not establish general accuracy or a shared incident.",
+    "The API is exercised in process using ASGI, not through a browser or network server.",
+    "The report and any candidates remain pending human review; a citation does not establish correctness.",
+    "Measurements include different work than previous direct or MCP-only trials."
+  ],
+  "prefetch_assessment": {
+    "fixture_sha256": "05d1cae985440b8404f85f3e279cedacf94ec1fd0bc24e5c8d3a938e538aeaba",
+    "evidence_hash_match": true,
+    "review_records": [],
+    "expected_run_count_reference_delivered": false,
+    "expected_run_count_reference_cited": false,
+    "note": "A cited record is not evidence that the model correctly interpreted it; human review is required."
+  }
+}

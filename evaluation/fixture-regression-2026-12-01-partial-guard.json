@@ -1,0 +1,64 @@
+{
+  "checked_at_utc": "2026-12-01T09:31:35.798079+00:00",
+  "result": "passed",
+  "tests_run": 165,
+  "skipped": 0,
+  "duration_seconds": 157.068,
+  "test_command": ".venv/bin/python -m unittest discover -s tests -v",
+  "test_log": "evaluation/fixture-regression-2026-12-01-partial-guard.log",
+  "test_log_sha256": "eb37dfc4a295b3f0496b58361027269f1d0a70e119ebf87665ade41ba738ab66",
+  "worker_images": {
+    "ogre_and_folder_and_orc": "sha256:f311734f09dad6a389d08ec97671d5d131b3ac6e1d795e99c442eb3300b0de7f",
+    "srum": "sha256:519c4d67d4a2f9e5f9c68724ba7f6611386da13679308b0dfe42fc71c4636d4f",
+    "quota": "sha256:c14266febc4f51c84c99ac832c009eab0098c2494e26188b0629e52747ccb051",
+    "old_worker_negative_test": "sha256:3611336080db3c18d460d56d63f3c324af4bc7c7aad4a5925adc0334cedb98e3"
+  },
+  "fixtures": [
+    {
+      "path": "windows/tests/data/srum/SRUDB.dat",
+      "sha256": "fb3b913c8a94fae7d73f6d5641af9dd1a0040133744e07927082214a436d5c00",
+      "upstream_commit": "1f9af43efc8d25a1195626adc83445c9b4d878bb"
+    },
+    {
+      "path": "windows/tests/data/evtx/kernel_pnp.evtx",
+      "sha256": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab",
+      "upstream_commit": "1f9af43efc8d25a1195626adc83445c9b4d878bb"
+    },
+    {
+      "path": "windows/tests/data/prefetch/W10-22H2/CMD.EXE-6D6290C5.pf",
+      "sha256": "05d1cae985440b8404f85f3e279cedacf94ec1fd0bc24e5c8d3a938e538aeaba",
+      "upstream_commit": "1f9af43efc8d25a1195626adc83445c9b4d878bb"
+    },
+    {
+      "path": "windows/tests/data/sqlite/firefox_places.sqlite",
+      "sha256": "cbfae33a6501edad40d5c0d1d6d4bbfad406e9092acf85f0a69d0ce5e227df8f",
+      "upstream_commit": "1f9af43efc8d25a1195626adc83445c9b4d878bb"
+    },
+    {
+      "path": "windows/tests/data/hive/NTUSER_WORD_WHEEL_QUERY.dat",
+      "sha256": "672abb15ae62fa8c002c5ee0a730cf83cd5f40706d5ffdec8f1179cf47a0bd03",
+      "upstream_commit": "1f9af43efc8d25a1195626adc83445c9b4d878bb"
+    },
+    {
+      "path": "windows/tests/data/csv/NTFSInfo.csv",
+      "sha256": "06a76315da8f36e09b3c14178effa26242501822f843335c928be9e4716c96f1",
+      "upstream_commit": "1f9af43efc8d25a1195626adc83445c9b4d878bb"
+    },
+    {
+      "path": "SampleOrc.7z",
+      "sha256": "c92b5c0dd511c74df330c9f9a46afbb754f0cc3de3c4e6cf3c13e013081147b0",
+      "upstream_commit": "c48507b238e9a3e6b89af8863e46e0fc1a9b2faf"
+    },
+    {
+      "path": "security.evtx",
+      "sha256": "5f29a03cf8c1b4bfbd82c4074ccc81ecfe85d7ee15375afc352ed5025c9a4d8d",
+      "upstream_commit": "4d8ba92d934d8c08975ecb325124d480249312a6"
+    },
+    {
+      "path": "logontype2.evtx",
+      "sha256": "75f199b68d473172705bf874720b01820317fdd7aa4843545c98720dd6de197f",
+      "upstream_commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c"
+    }
+  ],
+  "scope_note": "Local pinned-fixture regression after limited partial-search overclaim guard. It does not prove arbitrary model narrative accuracy, exhaustive UI controls, representative incidents or production security."
+}

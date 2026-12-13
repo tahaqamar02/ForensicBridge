@@ -1,0 +1,12 @@
+.venv/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+.env
+*.pyc
+data/
+.model-keys/
+.model-provider.json
+.model-provider-*.tmp
+vendor/

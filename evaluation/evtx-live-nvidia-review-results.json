@@ -1,0 +1,163 @@
+{
+  "schema": "forensicbridge.fixture-evaluation.v1",
+  "recorded_at": "2026-11-27T10:20:08.367042+00:00",
+  "fixture_sha256": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab",
+  "ground_truth": {
+    "event_record_id": 1,
+    "event_id": 403,
+    "timestamp": "2016-04-26T21:30:13.520562+00:00",
+    "record_count": 123
+  },
+  "environment": {
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpu_count": 8,
+    "image": "sha256:f311734f09dad6a389d08ec97671d5d131b3ac6e1d795e99c442eb3300b0de7f"
+  },
+  "direct_cli": [
+    {
+      "seconds": 0.8869326320000255,
+      "record_count": 123,
+      "expected_record_found": true,
+      "expected_count_met": true,
+      "source_hash_unchanged": true
+    }
+  ],
+  "mcp": [
+    {
+      "seconds": 4.1372364460003155,
+      "tools_discovered": 22,
+      "tool_calls": 2,
+      "parser_status": "completed",
+      "parser_record_count": 123,
+      "search_truncated": false,
+      "all_records_traceable": true,
+      "record_count": 123,
+      "expected_record_found": true,
+      "expected_count_met": true,
+      "evidence_hash_match": true
+    }
+  ],
+  "security_probes": {
+    "unsupported_parser_rejected": true,
+    "host_metacharacters_rejected": true,
+    "cross_case_evidence_rejected": true
+  },
+  "model": {
+    "status": "awaiting_review",
+    "seconds": 19.580283833000067,
+    "summary": "Processed the kernel_pnp.evtx evidence (evidence ID dfdc3e9e-b2e7-4461-b272-d6f02244c3b1) with the evtx parser (run 494beec1-5381-46a5-a623-a1b0900e25bc). The first parsed record (record ID aee437d8-38bc-4652-a0bb-3c3a07f7dbf9) corresponds to event record 1 in the source log. It has event ID 403 and timestamp 2016-04-26T21:30:13.520562+00:00. The evidence integrity is marked unverified and no acquisition hash claim is recorded; the registration SHA-256 is 0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab. The finding reflects the parser output and source metadata.",
+    "error": null,
+    "tool_requests": [
+      {
+        "tool": "list_case_evidence",
+        "purpose": "planning inventory"
+      },
+      {
+        "tool": "process_ogre",
+        "purpose": "model request"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request"
+      }
+    ],
+    "successful_parser_calls": 1,
+    "tool_rejections": 0,
+    "candidate_findings": 1,
+    "rejected_findings": 0,
+    "expected_record_reference_delivered": true,
+    "expected_record_cited_in_candidate": true,
+    "review_candidates": [
+      {
+        "evidence_ids": [
+          "dfdc3e9e-b2e7-4461-b272-d6f02244c3b1"
+        ],
+        "narrative": "The first parsed record from the kernel_pnp.evtx file is event record ID 1. It carries Windows event ID 403 (Microsoft-Windows-Kernel-PnP/Configuration) with a timestamp of 2016-04-26T21:30:13.520562+00:00. The record was extracted by the evtx parser run 494beec1-5381-46a5-a623-a1b0900e25bc on host evaluation-host.",
+        "record_ids": [
+          "aee437d8-38bc-4652-a0bb-3c3a07f7dbf9"
+        ],
+        "title": "Event record 1 from kernel_pnp.evtx"
+      }
+    ],
+    "review_records": [
+      {
+        "id": "aee437d8-38bc-4652-a0bb-3c3a07f7dbf9",
+        "case_id": "34480269-bcc5-423f-ab35-fac2b557a357",
+        "evidence_id": "dfdc3e9e-b2e7-4461-b272-d6f02244c3b1",
+        "run_id": "494beec1-5381-46a5-a623-a1b0900e25bc",
+        "data_type": "windows_events",
+        "output_file": "ogre.windows_events.jsonl",
+        "line": 1,
+        "record": {
+          "timestamp": "2016-04-26T21:30:13.520562+00:00",
+          "system": {
+            "security": {
+              "user_id": "S-1-5-18"
+            },
+            "time_created": {
+              "system_time": "2016-04-26T21:30:13.520562+00:00"
+            },
+            "provider": {
+              "provider_name": "Microsoft-Windows-Kernel-PnP",
+              "guid": "9c205a39-1250-487d-abd7-e831c6290539"
+            },
+            "execution": {
+              "process_id": 4,
+              "thread_id": 8
+            },
+            "event_record_id": 1,
+            "computer": "MINWINPC",
+            "event_id": 403,
+            "Channel": "Microsoft-Windows-Kernel-PnP/Configuration",
+            "Version": 0,
+            "Level": 3,
+            "Task": 0,
+            "Opcode": 0,
+            "Keywords": "0x4000000000000000"
+          },
+          "event_data": {
+            "class_guid": "4d36e966-e325-11ce-bfc1-08002be10318",
+            "DeviceInstanceId": "ROOT\\ACPI_HAL\\0000",
+            "DriverName": "hal.inf",
+            "ParentDeviceInstanceId": "HTREE\\ROOT\\0",
+            "DriverDate": "06/21/2006",
+            "DriverVersion": "10.0.10586.0",
+            "DriverProvider": "Microsoft",
+            "DriverInbox": true,
+            "DriverSection": "ACPI_AMD64_HAL",
+            "DriverRank": "0xff0000",
+            "MatchingDeviceId": "acpiapic",
+            "OutrankedDrivers": "",
+            "DeviceUpdated": false,
+            "Status": "0x0"
+          },
+          "ogre_md": {
+            "computer": "evaluation-host",
+            "data_type": "windows_events",
+            "archive_filename": "/input/evidence"
+          }
+        },
+        "reference_delivered": true
+      }
+    ],
+    "note": "Citation is not proof that the narrative is accurate or supported; human review is required.",
+    "evidence_hash_match": true
+  },
+  "limitations": [
+    "Automated direct CLI is not a timed human investigation.",
+    "One public fixture and one known record cannot establish general forensic accuracy.",
+    "Timing is environment-dependent and excludes setup and evidence registration.",
+    "No claim of performance improvement is made.",
+    "Hash matching is not proof of complete forensic soundness.",
+    "Security probes exercise three rejection cases only; prompt-injection resilience and comprehensive security are not established."
+  ],
+  "audit_chain": {
+    "valid": true,
+    "entries_checked": 37,
+    "head_hash": "6ebed97862e344b40bdbcb21d2b44073f35b22b9bb4e1fb5175937d302d40305",
+    "checkpoint_match": null,
+    "limitation": "An independently protected checkpoint detects changes only through its recorded sequence; later truncation remains undetectable."
+  },
+  "fixture_hash_after": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab"
+}

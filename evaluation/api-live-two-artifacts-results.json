@@ -1,0 +1,88 @@
+{
+  "schema": "forensicbridge.api-investigation.v1",
+  "recorded_at": "2026-11-27T10:42:07.117979+00:00",
+  "fixture_sha256": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab",
+  "elapsed_seconds": 69.68587652399947,
+  "status": "awaiting_review",
+  "error": null,
+  "summary": "Processed both approved artifacts: EVTX (d53c9068-4db0-447a-8739-338c4d5021b0) with evtx parser (run 10e0879f-515a-419d-8fa1-f6fe30a2dd43, 123 records) and Prefetch (b0ac1132-a1de-48c0-b95a-32e1be56c4da) with prefetch parser (run 71bbee9c-89bd-496e-bc83-544a4563897f, 5 records). However, search_artifact_records returned empty record sets for the EVTX run across multiple query attempts, and no get_artifact_record call was made for the Prefetch run. Therefore, the requested event ID/timestamp for event record 1 and executable/run count from the Prefetch file could not be retrieved.",
+  "agent_assessment": {
+    "tool_requests": [
+      {
+        "tool": "list_case_evidence",
+        "purpose": "planning inventory"
+      },
+      {
+        "tool": "process_ogre",
+        "purpose": "model request"
+      },
+      {
+        "tool": "process_ogre",
+        "purpose": "model request"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request",
+        "event_filters": {}
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request",
+        "event_filters": {
+          "event_record_number": 1
+        }
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request",
+        "event_filters": {}
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request",
+        "event_filters": {}
+      },
+      {
+        "tool": "list_processing_runs",
+        "purpose": "model request"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request",
+        "event_filters": {}
+      }
+    ],
+    "successful_parser_calls": 2,
+    "tool_rejections": 0,
+    "candidate_findings": 0,
+    "rejected_findings": 2,
+    "expected_record_reference_delivered": false,
+    "expected_record_cited_in_candidate": false,
+    "review_candidates": [],
+    "review_records": [],
+    "note": "Citation is not proof that the narrative is accurate or supported; human review is required."
+  },
+  "final_synthesis_requested": true,
+  "report_review": "pending",
+  "report_includes_run": true,
+  "report_includes_candidate": false,
+  "json_export_matches_run": true,
+  "pdf_contains_run_id": true,
+  "pdf_bytes": 93063,
+  "evidence_hash_match": true,
+  "audit_chain_valid": true,
+  "limitations": [
+    "Two independently sourced public fixtures do not establish general accuracy or a shared incident.",
+    "The API is exercised in process using ASGI, not through a browser or network server.",
+    "The report and any candidates remain pending human review; a citation does not establish correctness.",
+    "Measurements include different work than previous direct or MCP-only trials."
+  ],
+  "prefetch_assessment": {
+    "fixture_sha256": "05d1cae985440b8404f85f3e279cedacf94ec1fd0bc24e5c8d3a938e538aeaba",
+    "evidence_hash_match": true,
+    "review_records": [],
+    "expected_run_count_reference_delivered": false,
+    "expected_run_count_reference_cited": false,
+    "note": "A cited record is not evidence that the model correctly interpreted it; human review is required."
+  }
+}

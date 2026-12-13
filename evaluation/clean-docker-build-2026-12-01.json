@@ -1,0 +1,33 @@
+{
+  "checked_at_utc": "2026-12-01T09:38:53.566918+00:00",
+  "result": "passed",
+  "build_command": "docker build --no-cache -f docker/App.Dockerfile -t forensicbridge-app:clean-20261201 .",
+  "application_image_id": "sha256:9a39d4c3a9fe8e29fa028f2fe3097fc1d3c0c97f3064e0de5cb36089c0603f65",
+  "worker_image_id": "sha256:f311734f09dad6a389d08ec97671d5d131b3ac6e1d795e99c442eb3300b0de7f",
+  "worker_image_reused": true,
+  "model_credential_configured": false,
+  "fixture_sha256": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab",
+  "checks": {
+    "clean-docker-build-2026-12-01.log": {
+      "path": "evaluation/clean-docker-build-2026-12-01.log",
+      "sha256": "113d6992ca4ed0217bb527b7a48130e1a30b3b50d65201bfc451dea693207b50"
+    },
+    "clean-docker-dependencies-2026-12-01.txt": {
+      "path": "evaluation/clean-docker-dependencies-2026-12-01.txt",
+      "sha256": "4b73f356c5aea3ad4ebf19ccd9bb61bb6914d2e623584c924357cf9defe7fcb7"
+    },
+    "clean-docker-api-2026-12-01.json": {
+      "path": "evaluation/clean-docker-api-2026-12-01.json",
+      "sha256": "4b59af801612bf09364e8446f39774c744cf7d8dc0c3cac2f82c92f2ec2a70c8"
+    },
+    "clean-docker-mcp-2026-12-01.json": {
+      "path": "evaluation/clean-docker-mcp-2026-12-01.json",
+      "sha256": "e7b2253e7a71a12f0b3ed559cb654174784fa4fb9c81baa0f99185d383a075ec"
+    },
+    "clean-docker-browser-2026-12-01.json": {
+      "path": "evaluation/clean-docker-browser-2026-12-01.json",
+      "sha256": "7a6bae659604195bbfe6b1b22bb00f2cc802f7d4e315c8610c86681a834b09c0"
+    }
+  },
+  "scope_note": "Fresh application image dependency build and isolated no-model API, external stdio MCP and browser checks. The pinned native worker image was reused; this does not prove a clean worker build, general artifact compatibility, model accuracy or production security."
+}

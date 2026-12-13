@@ -1,0 +1,3 @@
+dfir-ogre-common @ git+https://github.com/ANSSI-FR/dfir-ogre-common.git@0720c6a5473dfffd646e13f8cf05cae223e95a1e
+dfir-ogre-plugin-windows @ git+https://github.com/ANSSI-FR/dfir-ogre-plugin-windows.git@1f9af43efc8d25a1195626adc83445c9b4d878bb
+dfir-jumplist-parser @ git+https://github.com/ANSSI-FR/dfir-jumplist-parser.git@054662e18d58e001c5a0d57a60bdb272540b1153

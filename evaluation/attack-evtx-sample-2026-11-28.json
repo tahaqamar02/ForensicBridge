@@ -1,0 +1,28 @@
+{
+  "schema": "forensicbridge.attack-evtx-fixture.v1",
+  "source": {
+    "repository": "sbousseaden/EVTX-ATTACK-SAMPLES",
+    "commit": "4ceed2f4706daf601c212a8f91c113dd85349a2c",
+    "path": "Credential Access/kerberos_pwd_spray_4771.evtx",
+    "url": "https://raw.githubusercontent.com/sbousseaden/EVTX-ATTACK-SAMPLES/4ceed2f4706daf601c212a8f91c113dd85349a2c/Credential%20Access/kerberos_pwd_spray_4771.evtx",
+    "sha256": "4a0a1c7132e216dbc704c806e9429df9ae3ac00485d5238e50c776e3099ae11d"
+  },
+  "transport": "local processing with restricted Docker DFIR-OGRE worker",
+  "model_egress": false,
+  "worker_image_id": "sha256:f311734f09dad6a389d08ec97671d5d131b3ac6e1d795e99c442eb3300b0de7f",
+  "processing_status": "completed",
+  "record_count": 12,
+  "indexed_record_count": 12,
+  "event_id_counts": {
+    "1102": 1,
+    "4768": 9,
+    "4771": 2
+  },
+  "timeline_event_count": 12,
+  "logon_sequence_count": 0,
+  "event_4771_provenance_valid": true,
+  "evidence_hash_match": true,
+  "audit_chain_valid": true,
+  "limitations": "The filename describes a password-spray sample, but this check does not independently establish attacker intent, all expected records, or detector accuracy across a corpus. The 4624/4625 sequence rule is inapplicable to this fixture.",
+  "passed": true
+}

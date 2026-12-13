@@ -1,0 +1,143 @@
+{
+  "schema": "forensicbridge.ground-truth-results.v1",
+  "checked_at_utc": "2026-12-11T10:39:02.080085+00:00",
+  "worker_image": "sha256:f311734f09dad6a389d08ec97671d5d131b3ac6e1d795e99c442eb3300b0de7f",
+  "fixtures_scored": 3,
+  "fixtures_passed": 3,
+  "check_accuracy": 1.0,
+  "key_event_recall": 1.0,
+  "all_passed": true,
+  "results": [
+    {
+      "name": "kerberos_pwd_spray_4771",
+      "role": "attack",
+      "status": "scored",
+      "passed": true,
+      "record_count": 12,
+      "key_event_recall": 1.0,
+      "checks": [
+        {
+          "check": "source_sha256",
+          "passed": true,
+          "detail": "4a0a1c7132e216dbc704c806e9429df9ae3ac00485d5238e50c776e3099ae11d"
+        },
+        {
+          "check": "run_completed",
+          "passed": true,
+          "detail": "completed"
+        },
+        {
+          "check": "total_records",
+          "passed": true,
+          "detail": "expected 12, got 12"
+        },
+        {
+          "check": "event_distribution",
+          "passed": true,
+          "detail": "expected {'1102': 1, '4768': 9, '4771': 2}, got {'1102': 1, '4768': 9, '4771': 2}"
+        },
+        {
+          "check": "key_event:security_log_cleared",
+          "passed": true,
+          "detail": "event_id=1102 record=887106"
+        },
+        {
+          "check": "key_event:kerberos_preauth_fail_admin",
+          "passed": true,
+          "detail": "event_id=4771 record=887114"
+        },
+        {
+          "check": "key_event:kerberos_preauth_fail_backdoor",
+          "passed": true,
+          "detail": "event_id=4771 record=887115"
+        },
+        {
+          "check": "timeline_events",
+          "passed": true,
+          "detail": "expected 12, got 12"
+        },
+        {
+          "check": "logon_sequences",
+          "passed": true,
+          "detail": "expected 0, got 0"
+        },
+        {
+          "check": "evidence_hash_unchanged",
+          "passed": true,
+          "detail": "4a0a1c7132e216dbc704c806e9429df9ae3ac00485d5238e50c776e3099ae11d"
+        }
+      ]
+    },
+    {
+      "name": "kernel_pnp",
+      "role": "benign_baseline",
+      "status": "scored",
+      "passed": true,
+      "record_count": 123,
+      "key_event_recall": null,
+      "checks": [
+        {
+          "check": "source_sha256",
+          "passed": true,
+          "detail": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab"
+        },
+        {
+          "check": "run_completed",
+          "passed": true,
+          "detail": "completed"
+        },
+        {
+          "check": "total_records",
+          "passed": true,
+          "detail": "expected 123, got 123"
+        },
+        {
+          "check": "logon_sequences",
+          "passed": true,
+          "detail": "expected 0, got 0"
+        },
+        {
+          "check": "evidence_hash_unchanged",
+          "passed": true,
+          "detail": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab"
+        }
+      ]
+    },
+    {
+      "name": "security_windows",
+      "role": "logon_analysis",
+      "status": "scored",
+      "passed": true,
+      "record_count": 2261,
+      "key_event_recall": null,
+      "checks": [
+        {
+          "check": "source_sha256",
+          "passed": true,
+          "detail": "5f29a03cf8c1b4bfbd82c4074ccc81ecfe85d7ee15375afc352ed5025c9a4d8d"
+        },
+        {
+          "check": "run_completed",
+          "passed": true,
+          "detail": "completed"
+        },
+        {
+          "check": "total_records",
+          "passed": true,
+          "detail": "expected 2261, got 2261"
+        },
+        {
+          "check": "logon_sequences",
+          "passed": true,
+          "detail": "expected 0, got 0"
+        },
+        {
+          "check": "evidence_hash_unchanged",
+          "passed": true,
+          "detail": "5f29a03cf8c1b4bfbd82c4074ccc81ecfe85d7ee15375afc352ed5025c9a4d8d"
+        }
+      ]
+    }
+  ],
+  "scope_note": "A small labeled suite (one attack incident plus baselines), not a large representative corpus. It measures parser/timeline/sequence recovery against known answers; model-interpretation accuracy is evaluated separately."
+}

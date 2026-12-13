@@ -1,0 +1,175 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from App.Dockerfile
+#1 transferring dockerfile: 433B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim-trixie@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 184B 0.0s done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/python:3.12-slim-trixie@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
+#4 resolve docker.io/library/python:3.12-slim-trixie@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b 0.0s done
+#4 DONE 0.0s
+
+#5 [2/6] WORKDIR /opt/forensicbridge
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 572.69kB 0.1s done
+#6 DONE 0.1s
+
+#7 [3/6] COPY pyproject.toml ./
+#7 DONE 0.0s
+
+#8 [4/6] COPY backend/ ./backend/
+#8 DONE 0.0s
+
+#9 [5/6] RUN pip install --no-cache-dir .
+#9 1.736 Processing /opt/forensicbridge
+#9 1.738   Installing build dependencies: started
+#9 7.428   Installing build dependencies: finished with status 'done'
+#9 7.429   Getting requirements to build wheel: started
+#9 7.509   Getting requirements to build wheel: finished with status 'done'
+#9 7.510   Preparing metadata (pyproject.toml): started
+#9 7.641   Preparing metadata (pyproject.toml): finished with status 'done'
+#9 8.549 Collecting fastapi<1,>=0.115 (from forensicbridge==0.1.0)
+#9 9.130   Downloading fastapi-0.165.0-py3-none-any.whl.metadata (27 kB)
+#9 9.396 Collecting httpx<1,>=0.27 (from forensicbridge==0.1.0)
+#9 9.587   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+#9 9.811 Collecting mcp<2,>=1.12 (from forensicbridge==0.1.0)
+#9 9.989   Downloading mcp-1.30.0-py3-none-any.whl.metadata (9.3 kB)
+#9 10.64 Collecting reportlab<5,>=4.2 (from forensicbridge==0.1.0)
+#9 10.83   Downloading reportlab-4.5.1-py3-none-any.whl.metadata (1.7 kB)
+#9 11.26 Collecting uvicorn<1,>=0.30 (from forensicbridge==0.1.0)
+#9 11.45   Downloading uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+#9 11.72 Collecting starlette>=1.6.0 (from fastapi<1,>=0.115->forensicbridge==0.1.0)
+#9 11.90   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#9 12.13 Collecting anyio>=4.1.0 (from fastapi<1,>=0.115->forensicbridge==0.1.0)
+#9 12.31   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#9 13.10 Collecting pydantic>=2.9.0 (from fastapi<1,>=0.115->forensicbridge==0.1.0)
+#9 13.29   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#9 13.82 Collecting typing-extensions>=4.8.0 (from fastapi<1,>=0.115->forensicbridge==0.1.0)
+#9 14.01   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#9 14.61 Collecting typing-inspection>=0.4.2 (from fastapi<1,>=0.115->forensicbridge==0.1.0)
+#9 15.01   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#9 16.63 Collecting annotated-doc>=0.0.2 (from fastapi<1,>=0.115->forensicbridge==0.1.0)
+#9 16.81   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#9 17.30 Collecting opentelemetry-api>=1.44.0 (from fastapi<1,>=0.115->forensicbridge==0.1.0)
+#9 17.48   Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+#9 17.75 Collecting certifi (from httpx<1,>=0.27->forensicbridge==0.1.0)
+#9 17.93   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#9 18.33 Collecting httpcore==1.* (from httpx<1,>=0.27->forensicbridge==0.1.0)
+#9 18.53   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#9 19.01 Collecting idna (from httpx<1,>=0.27->forensicbridge==0.1.0)
+#9 19.21   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#9 19.44 Collecting h11>=0.16 (from httpcore==1.*->httpx<1,>=0.27->forensicbridge==0.1.0)
+#9 19.62   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#9 19.85 Collecting httpx-sse>=0.4 (from mcp<2,>=1.12->forensicbridge==0.1.0)
+#9 20.03   Downloading httpx_sse-0.4.3-py3-none-any.whl.metadata (9.7 kB)
+#9 20.39 Collecting jsonschema>=4.20.0 (from mcp<2,>=1.12->forensicbridge==0.1.0)
+#9 20.57   Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+#9 20.85 Collecting pydantic-settings>=2.5.2 (from mcp<2,>=1.12->forensicbridge==0.1.0)
+#9 21.03   Downloading pydantic_settings-2.16.3-py3-none-any.whl.metadata (4.0 kB)
+#9 21.33 Collecting pyjwt>=2.10.1 (from pyjwt[crypto]>=2.10.1->mcp<2,>=1.12->forensicbridge==0.1.0)
+#9 21.51   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+#9 21.75 Collecting python-multipart>=0.0.9 (from mcp<2,>=1.12->forensicbridge==0.1.0)
+#9 21.93   Downloading python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+#9 22.25 Collecting sse-starlette>=1.6.1 (from mcp<2,>=1.12->forensicbridge==0.1.0)
+#9 22.43   Downloading sse_starlette-3.7.1-py3-none-any.whl.metadata (15 kB)
+#9 24.87 Collecting pillow>=9.0.0 (from reportlab<5,>=4.2->forensicbridge==0.1.0)
+#9 25.05   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+#9 27.28 Collecting charset-normalizer (from reportlab<5,>=4.2->forensicbridge==0.1.0)
+#9 27.46   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#9 27.97 Collecting click>=7.0 (from uvicorn<1,>=0.30->forensicbridge==0.1.0)
+#9 28.15   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#9 28.42 Collecting attrs>=22.2.0 (from jsonschema>=4.20.0->mcp<2,>=1.12->forensicbridge==0.1.0)
+#9 28.60   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+#9 28.86 Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=4.20.0->mcp<2,>=1.12->forensicbridge==0.1.0)
+#9 29.04   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+#9 29.45 Collecting referencing>=0.28.4 (from jsonschema>=4.20.0->mcp<2,>=1.12->forensicbridge==0.1.0)
+#9 29.63   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+#9 35.07 Collecting rpds-py>=0.25.0 (from jsonschema>=4.20.0->mcp<2,>=1.12->forensicbridge==0.1.0)
+#9 35.26   Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+#9 35.49 Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi<1,>=0.115->forensicbridge==0.1.0)
+#9 35.68   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#9 49.77 Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi<1,>=0.115->forensicbridge==0.1.0)
+#9 49.95   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#9 50.34 Collecting python-dotenv>=1.2.2 (from pydantic-settings>=2.5.2->mcp<2,>=1.12->forensicbridge==0.1.0)
+#9 50.53   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#9 54.46 Collecting cryptography>=3.4.0 (from pyjwt[crypto]>=2.10.1->mcp<2,>=1.12->forensicbridge==0.1.0)
+#9 54.64   Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.4 kB)
+#9 56.61 Collecting cffi>=2.0.0 (from cryptography>=3.4.0->pyjwt[crypto]>=2.10.1->mcp<2,>=1.12->forensicbridge==0.1.0)
+#9 56.80   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#9 57.03 Collecting pycparser (from cffi>=2.0.0->cryptography>=3.4.0->pyjwt[crypto]>=2.10.1->mcp<2,>=1.12->forensicbridge==0.1.0)
+#9 57.21   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#9 57.42 Downloading fastapi-0.165.0-py3-none-any.whl (159 kB)
+#9 57.87 Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+#9 58.12 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#9 58.38 Downloading mcp-1.30.0-py3-none-any.whl (234 kB)
+#9 58.82 Downloading reportlab-4.5.1-py3-none-any.whl (2.0 MB)
+#9 60.54    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 1.2 MB/s eta 0:00:00
+#9 60.73 Downloading uvicorn-0.55.0-py3-none-any.whl (87 kB)
+#9 60.95 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#9 61.13 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#9 61.39 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#9 61.64 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#9 61.83 Downloading httpx_sse-0.4.3-py3-none-any.whl (9.0 kB)
+#9 62.02 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#9 62.24 Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+#9 62.46 Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+#9 62.67 Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+#9 65.90    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 2.3 MB/s eta 0:00:00
+#9 66.08 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#9 66.38 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#9 66.99    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 3.7 MB/s eta 0:00:00
+#9 67.17 Downloading pydantic_settings-2.16.3-py3-none-any.whl (82 kB)
+#9 67.36 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+#9 67.54 Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
+#9 67.73 Downloading sse_starlette-3.7.1-py3-none-any.whl (18 kB)
+#9 67.91 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#9 68.11 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#9 68.30 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#9 68.48 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#9 68.68 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+#9 68.92 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#9 69.10 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#9 69.29 Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+#9 70.66    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 3.4 MB/s eta 0:00:00
+#9 70.83 Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+#9 71.02 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#9 71.20 Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+#9 71.39 Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+#9 71.65 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#9 71.88 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#9 71.92 Building wheels for collected packages: forensicbridge
+#9 71.92   Building wheel for forensicbridge (pyproject.toml): started
+#9 71.95   Building wheel for forensicbridge (pyproject.toml): finished with status 'done'
+#9 71.95   Created wheel for forensicbridge: filename=forensicbridge-0.1.0-py3-none-any.whl size=88050 sha256=0391dfc1c579c1e2c7f02fbc6568fbf65fbc98bb7ff4ed859f8c6d29dc64a30c
+#9 71.95   Stored in directory: /tmp/pip-ephem-wheel-cache-b5qu9wei/wheels/19/c0/42/592fb80044ace07c3f0b13f33169c3ddb3f933d3fe8a4f2d7f
+#9 71.95 Successfully built forensicbridge
+#9 72.00 Installing collected packages: typing-extensions, rpds-py, python-multipart, python-dotenv, pyjwt, pycparser, pillow, idna, httpx-sse, h11, click, charset-normalizer, certifi, attrs, annotated-types, annotated-doc, uvicorn, typing-inspection, reportlab, referencing, pydantic-core, opentelemetry-api, httpcore, cffi, anyio, starlette, pydantic, jsonschema-specifications, httpx, cryptography, sse-starlette, pydantic-settings, jsonschema, fastapi, mcp, forensicbridge
+#9 74.55 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 certifi-2026.11.20 cffi-2.1.1 charset-normalizer-3.5.3 click-8.5.1 cryptography-50.0.2 fastapi-0.165.0 forensicbridge-0.1.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 httpx-sse-0.4.3 idna-3.20 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 mcp-1.30.0 opentelemetry-api-1.45.2 pillow-13.0.0 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pydantic-settings-2.16.3 pyjwt-2.15.1 python-dotenv-1.2.4 python-multipart-0.0.34 referencing-0.37.0 reportlab-4.5.1 rpds-py-2026.9.1 sse-starlette-3.7.1 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.55.0
+#9 74.55 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 75.38 
+#9 75.38 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#9 75.38 [notice] To update, run: pip install --upgrade pip
+#9 DONE 75.6s
+
+#10 [6/6] COPY frontend/dist/ ./frontend/dist/
+#10 DONE 0.1s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 2.5s done
+#11 exporting manifest sha256:3c7566ce26bbbd7964cd2f85ac0bbdbcb2bed2fb7fc98cb18e3d9a534577f7f0 done
+#11 exporting config sha256:688383a3ac4cba7d66ff39da537764f7df7bbd9c2886a6a9a9f5295bfc4b55a2 done
+#11 exporting attestation manifest sha256:493037557edd08b1de14dd1356bd4f5c73c01ca680b37c5f703ce42f190d6900 0.0s done
+#11 exporting manifest list sha256:9a39d4c3a9fe8e29fa028f2fe3097fc1d3c0c97f3064e0de5cb36089c0603f65 done
+#11 naming to docker.io/library/forensicbridge-app:clean-20261201 done
+#11 unpacking to docker.io/library/forensicbridge-app:clean-20261201
+#11 unpacking to docker.io/library/forensicbridge-app:clean-20261201 0.8s done
+#11 DONE 3.4s

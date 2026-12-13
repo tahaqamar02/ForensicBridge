@@ -1,0 +1,126 @@
+{
+  "status": "awaiting_review",
+  "summary": "Processed the kernel_pnp.evtx file (evidence ID dc623dc7-9f02-4e8f-9c84-29d37be10bbe) with the approved EVTX parser on host browser-fixture. The first event record (event_record_id 1) was located in the parsed Windows Events output. It is a Microsoft-Windows-Kernel-PnP/Configuration event with event ID 403, recorded on 2016-04-26T21:30:13.520562+00:00. The finding is based on a single parsed record from the fixture evidence; the evidence integrity is marked unverified and the host label 'browser-fixture' is an operator-supplied processing label, not a hostname from the event log itself.",
+  "candidates": [
+    {
+      "evidence_ids": [
+        "dc623dc7-9f02-4e8f-9c84-29d37be10bbe"
+      ],
+      "narrative": "The first event record (event_record_id 1) in the parsed kernel_pnp.evtx file has Windows event ID 403 and a timestamp of 2016-04-26T21:30:13.520562+00:00. The event originates from the Microsoft-Windows-Kernel-PnP provider, Channel Microsoft-Windows-Kernel-PnP/Configuration, and describes a device installation (ROOT\\ACPI_HAL\\0000, hal.inf). The record was produced by the approved EVTX parser run 188cf33e-99d2-4537-beaa-f13b35291a00.",
+      "record_ids": [
+        "9fe8e43a-183a-45e3-9fe1-2045b23185ee"
+      ],
+      "title": "Event record 1 in kernel_pnp.evtx"
+    }
+  ],
+  "tool_requests": [
+    {
+      "tool": "list_case_evidence",
+      "arguments": {
+        "case_id": "a24e6e3d-ab43-499e-b110-8d13bf306ded"
+      }
+    },
+    {
+      "tool": "process_ogre",
+      "arguments": {
+        "case_id": "a24e6e3d-ab43-499e-b110-8d13bf306ded",
+        "evidence_id": "dc623dc7-9f02-4e8f-9c84-29d37be10bbe",
+        "host": "browser-fixture",
+        "parser": "evtx"
+      }
+    },
+    {
+      "tool": "search_artifact_records",
+      "arguments": {
+        "case_id": "a24e6e3d-ab43-499e-b110-8d13bf306ded",
+        "data_type": "windows_events",
+        "limit": 1,
+        "query": "event_record_number:1"
+      }
+    },
+    {
+      "tool": "search_artifact_records",
+      "arguments": {
+        "case_id": "a24e6e3d-ab43-499e-b110-8d13bf306ded",
+        "data_type": "windows_events",
+        "limit": 5,
+        "offset": 0
+      }
+    },
+    {
+      "tool": "get_artifact_record",
+      "arguments": {
+        "case_id": "a24e6e3d-ab43-499e-b110-8d13bf306ded",
+        "record_id": "9fe8e43a-183a-45e3-9fe1-2045b23185ee"
+      }
+    }
+  ],
+  "report_review": "pending",
+  "report_includes_run": true,
+  "hash_match": true,
+  "audit_valid": true,
+  "limitations": [
+    "One public fixture and one browser run do not establish broad reliability.",
+    "The report and candidates remain unreviewed."
+  ],
+  "cited_record_snapshots": [
+    {
+      "id": "9fe8e43a-183a-45e3-9fe1-2045b23185ee",
+      "evidence_id": "dc623dc7-9f02-4e8f-9c84-29d37be10bbe",
+      "run_id": "188cf33e-99d2-4537-beaa-f13b35291a00",
+      "output_file": "ogre.windows_events.jsonl",
+      "line": 1,
+      "record": {
+        "timestamp": "2016-04-26T21:30:13.520562+00:00",
+        "system": {
+          "security": {
+            "user_id": "S-1-5-18"
+          },
+          "time_created": {
+            "system_time": "2016-04-26T21:30:13.520562+00:00"
+          },
+          "provider": {
+            "provider_name": "Microsoft-Windows-Kernel-PnP",
+            "guid": "9c205a39-1250-487d-abd7-e831c6290539"
+          },
+          "execution": {
+            "process_id": 4,
+            "thread_id": 8
+          },
+          "event_record_id": 1,
+          "computer": "MINWINPC",
+          "event_id": 403,
+          "Channel": "Microsoft-Windows-Kernel-PnP/Configuration",
+          "Version": 0,
+          "Level": 3,
+          "Task": 0,
+          "Opcode": 0,
+          "Keywords": "0x4000000000000000"
+        },
+        "event_data": {
+          "class_guid": "4d36e966-e325-11ce-bfc1-08002be10318",
+          "DeviceInstanceId": "ROOT\\ACPI_HAL\\0000",
+          "DriverName": "hal.inf",
+          "ParentDeviceInstanceId": "HTREE\\ROOT\\0",
+          "DriverDate": "06/21/2006",
+          "DriverVersion": "10.0.10586.0",
+          "DriverProvider": "Microsoft",
+          "DriverInbox": true,
+          "DriverSection": "ACPI_AMD64_HAL",
+          "DriverRank": "0xff0000",
+          "MatchingDeviceId": "acpiapic",
+          "OutrankedDrivers": "",
+          "DeviceUpdated": false,
+          "Status": "0x0"
+        },
+        "ogre_md": {
+          "computer": "browser-fixture",
+          "data_type": "windows_events",
+          "archive_filename": "/input/evidence"
+        }
+      }
+    }
+  ],
+  "expected_event_in_cited_record": true,
+  "fixture_sha256": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab"
+}

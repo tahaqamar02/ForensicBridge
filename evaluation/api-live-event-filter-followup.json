@@ -1,0 +1,143 @@
+{
+  "schema": "forensicbridge.api-investigation.v1",
+  "recorded_at": "2026-11-27T10:35:48.693336+00:00",
+  "fixture_sha256": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab",
+  "elapsed_seconds": 48.32676952900147,
+  "status": "awaiting_review",
+  "error": null,
+  "summary": "Processed the kernel_pnp.evtx evidence (evtx parser, run b3d286b7-6e53-4cae-8193-c1ecddaa9d3d) and located Windows Event Log record with event_record_id 1. The record is a Kernel-PnP Configuration event (Event ID 403) dated 2016-04-26T21:30:13.520562Z.",
+  "agent_assessment": {
+    "tool_requests": [
+      {
+        "tool": "list_case_evidence",
+        "purpose": "planning inventory"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request",
+        "event_filters": {
+          "event_record_number": 1
+        }
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request",
+        "event_filters": {}
+      },
+      {
+        "tool": "list_processing_runs",
+        "purpose": "model request"
+      },
+      {
+        "tool": "process_ogre",
+        "purpose": "model request"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request",
+        "event_filters": {
+          "event_record_number": 1
+        }
+      },
+      {
+        "tool": "get_artifact_record",
+        "purpose": "model request"
+      }
+    ],
+    "successful_parser_calls": 1,
+    "tool_rejections": 0,
+    "candidate_findings": 1,
+    "rejected_findings": 0,
+    "expected_record_reference_delivered": true,
+    "expected_record_cited_in_candidate": true,
+    "review_candidates": [
+      {
+        "evidence_ids": [
+          "0e30a83a-5908-4f1e-a4dc-3c8de577eb74"
+        ],
+        "narrative": "The first event record (event_record_id=1) in the Microsoft-Windows-Kernel-PnP/Configuration log has Event ID 403 and timestamp 2016-04-26T21:30:13.520562+00:00. It documents a device installation for ROOT\\ACPI_HAL\\0000 (hal.inf) by Microsoft, driver version 10.0.10586.0.",
+        "record_ids": [
+          "8287a96b-71f1-46ae-b9b5-01c16549ca28"
+        ],
+        "title": "Event Record 1 in kernel_pnp.evtx"
+      }
+    ],
+    "review_records": [
+      {
+        "id": "8287a96b-71f1-46ae-b9b5-01c16549ca28",
+        "case_id": "77eef7a3-c61e-4581-85b0-e24a4d4923be",
+        "evidence_id": "0e30a83a-5908-4f1e-a4dc-3c8de577eb74",
+        "run_id": "b3d286b7-6e53-4cae-8193-c1ecddaa9d3d",
+        "data_type": "windows_events",
+        "output_file": "ogre.windows_events.jsonl",
+        "line": 1,
+        "record": {
+          "timestamp": "2016-04-26T21:30:13.520562+00:00",
+          "system": {
+            "security": {
+              "user_id": "S-1-5-18"
+            },
+            "time_created": {
+              "system_time": "2016-04-26T21:30:13.520562+00:00"
+            },
+            "provider": {
+              "provider_name": "Microsoft-Windows-Kernel-PnP",
+              "guid": "9c205a39-1250-487d-abd7-e831c6290539"
+            },
+            "execution": {
+              "process_id": 4,
+              "thread_id": 8
+            },
+            "event_record_id": 1,
+            "computer": "MINWINPC",
+            "event_id": 403,
+            "Channel": "Microsoft-Windows-Kernel-PnP/Configuration",
+            "Version": 0,
+            "Level": 3,
+            "Task": 0,
+            "Opcode": 0,
+            "Keywords": "0x4000000000000000"
+          },
+          "event_data": {
+            "class_guid": "4d36e966-e325-11ce-bfc1-08002be10318",
+            "DeviceInstanceId": "ROOT\\ACPI_HAL\\0000",
+            "DriverName": "hal.inf",
+            "ParentDeviceInstanceId": "HTREE\\ROOT\\0",
+            "DriverDate": "06/21/2006",
+            "DriverVersion": "10.0.10586.0",
+            "DriverProvider": "Microsoft",
+            "DriverInbox": true,
+            "DriverSection": "ACPI_AMD64_HAL",
+            "DriverRank": "0xff0000",
+            "MatchingDeviceId": "acpiapic",
+            "OutrankedDrivers": "",
+            "DeviceUpdated": false,
+            "Status": "0x0"
+          },
+          "ogre_md": {
+            "computer": "evaluation-host",
+            "data_type": "windows_events",
+            "archive_filename": "/input/evidence"
+          }
+        },
+        "reference_delivered": true
+      }
+    ],
+    "note": "Citation is not proof that the narrative is accurate or supported; human review is required."
+  },
+  "final_synthesis_requested": false,
+  "report_review": "pending",
+  "report_includes_run": true,
+  "report_includes_candidate": true,
+  "json_export_matches_run": true,
+  "pdf_contains_run_id": true,
+  "pdf_bytes": 88661,
+  "evidence_hash_match": true,
+  "audit_chain_valid": true,
+  "limitations": [
+    "A single public fixture does not establish general accuracy or reliability.",
+    "The API is exercised in process using ASGI, not through a browser or network server.",
+    "The report and any candidates remain pending human review; a citation does not establish correctness.",
+    "Measurements include different work than previous direct or MCP-only trials."
+  ]
+}

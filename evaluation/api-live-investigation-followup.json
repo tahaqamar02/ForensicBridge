@@ -1,0 +1,89 @@
+{
+  "schema": "forensicbridge.api-investigation.v1",
+  "recorded_at": "2026-11-27T10:31:57.964947+00:00",
+  "fixture_sha256": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab",
+  "elapsed_seconds": 39.169330961000014,
+  "status": "awaiting_review",
+  "error": null,
+  "summary": "Evidence integrity verified and kernel_pnp.evtx processed with evtx parser (123 records). Search attempts for event record 1 returned no matches or were truncated due to context limits. The specific record with record_id 1 was not located in the returned results.",
+  "agent_assessment": {
+    "tool_requests": [
+      {
+        "tool": "list_case_evidence",
+        "purpose": "planning inventory"
+      },
+      {
+        "tool": "verify_evidence",
+        "purpose": "model request"
+      },
+      {
+        "tool": "list_processing_runs",
+        "purpose": "model request"
+      },
+      {
+        "tool": "process_ogre",
+        "purpose": "model request"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request"
+      }
+    ],
+    "successful_parser_calls": 1,
+    "tool_rejections": 0,
+    "candidate_findings": 2,
+    "rejected_findings": 0,
+    "expected_record_reference_delivered": false,
+    "expected_record_cited_in_candidate": false,
+    "review_candidates": [
+      {
+        "evidence_ids": [
+          "d5f75fc5-4d7c-49fd-baa6-9ff0c70611c8"
+        ],
+        "narrative": "SHA256 hash of kernel_pnp.evtx (d5f75fc5-4d7c-49fd-baa6-9ff0c70611c8) matches expected value 0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab, confirming file integrity.",
+        "record_ids": [],
+        "title": "Evidence Integrity Verified"
+      },
+      {
+        "evidence_ids": [
+          "d5f75fc5-4d7c-49fd-baa6-9ff0c70611c8"
+        ],
+        "narrative": "Processing run 96a35b9d-5cfc-48ac-a36a-30d331711a96 using evtx parser on evidence d5f75fc5-4d7c-49fd-baa6-9ff0c70611c8 completed successfully, yielding 123 parsed records.",
+        "record_ids": [],
+        "title": "EVTX Processing Completed"
+      }
+    ],
+    "review_records": [],
+    "note": "Citation is not proof that the narrative is accurate or supported; human review is required."
+  },
+  "report_review": "pending",
+  "report_includes_run": true,
+  "report_includes_candidate": true,
+  "json_export_matches_run": true,
+  "pdf_contains_run_id": true,
+  "pdf_bytes": 90199,
+  "evidence_hash_match": true,
+  "audit_chain_valid": true,
+  "limitations": [
+    "A single public fixture does not establish general accuracy or reliability.",
+    "The API is exercised in process using ASGI, not through a browser or network server.",
+    "The report and candidate remain pending human review; a citation does not establish correctness.",
+    "Measurements include different work than previous direct or MCP-only trials."
+  ]
+}

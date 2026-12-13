@@ -1,0 +1,106 @@
+{
+  "schema": "forensicbridge.fixture-evaluation.v1",
+  "recorded_at": "2026-11-25T20:46:41.231390+00:00",
+  "fixture_sha256": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab",
+  "ground_truth": {
+    "event_record_id": 1,
+    "event_id": 403,
+    "timestamp": "2016-04-26T21:30:13.520562+00:00",
+    "record_count": 123
+  },
+  "environment": {
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpu_count": 8,
+    "image": "sha256:3611336080db3c18d460d56d63f3c324af4bc7c7aad4a5925adc0334cedb98e3"
+  },
+  "direct_cli": [
+    {
+      "seconds": 0.7893579680021503,
+      "record_count": 123,
+      "expected_record_found": true,
+      "expected_count_met": true,
+      "source_hash_unchanged": true
+    },
+    {
+      "seconds": 0.7820577330057858,
+      "record_count": 123,
+      "expected_record_found": true,
+      "expected_count_met": true,
+      "source_hash_unchanged": true
+    },
+    {
+      "seconds": 0.725692906002223,
+      "record_count": 123,
+      "expected_record_found": true,
+      "expected_count_met": true,
+      "source_hash_unchanged": true
+    }
+  ],
+  "mcp": [
+    {
+      "seconds": 4.199421876000997,
+      "tools_discovered": 14,
+      "tool_calls": 2,
+      "parser_status": "completed",
+      "parser_record_count": 123,
+      "search_truncated": false,
+      "all_records_traceable": true,
+      "record_count": 123,
+      "expected_record_found": true,
+      "expected_count_met": true,
+      "evidence_hash_match": true
+    },
+    {
+      "seconds": 3.894726096994418,
+      "tools_discovered": 14,
+      "tool_calls": 2,
+      "parser_status": "completed",
+      "parser_record_count": 123,
+      "search_truncated": false,
+      "all_records_traceable": true,
+      "record_count": 123,
+      "expected_record_found": true,
+      "expected_count_met": true,
+      "evidence_hash_match": true
+    },
+    {
+      "seconds": 3.862534202999086,
+      "tools_discovered": 14,
+      "tool_calls": 2,
+      "parser_status": "completed",
+      "parser_record_count": 123,
+      "search_truncated": false,
+      "all_records_traceable": true,
+      "record_count": 123,
+      "expected_record_found": true,
+      "expected_count_met": true,
+      "evidence_hash_match": true
+    }
+  ],
+  "security_probes": {
+    "unsupported_parser_rejected": true,
+    "host_metacharacters_rejected": true,
+    "cross_case_evidence_rejected": true
+  },
+  "model": {
+    "status": "not_run",
+    "reason": "External data transfer not authorized; NVIDIA_API_KEY is not configured"
+  },
+  "limitations": [
+    "Automated direct CLI is not a timed human investigation.",
+    "One public fixture and one known record cannot establish general forensic accuracy.",
+    "Timing is environment-dependent and excludes setup and evidence registration.",
+    "No claim of performance improvement is made.",
+    "Hash matching is not proof of complete forensic soundness.",
+    "Security probes exercise three rejection cases only; prompt-injection resilience and comprehensive security are not established."
+  ],
+  "audit_chain": {
+    "valid": true,
+    "entries_checked": 27,
+    "head_hash": "92651ac7d9637ca60ba0760ebc2c145a8a0ce2c7d57cbe2f7fe55096f1049979",
+    "checkpoint_match": null,
+    "limitation": "An independently protected checkpoint detects changes only through its recorded sequence; later truncation remains undetectable."
+  },
+  "fixture_hash_after": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab"
+}

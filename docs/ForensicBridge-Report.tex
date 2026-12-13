@@ -1,0 +1,320 @@
+% ForensicBridge --- Project Report
+% Compiles on Overleaf with pdfLaTeX (default). Single self-contained file.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+% ---- Colours & styling ----
+\definecolor{navy}{RGB}{23,37,66}
+\definecolor{teal}{RGB}{13,148,136}
+\definecolor{lightgray}{RGB}{245,246,248}
+\definecolor{codebg}{RGB}{247,248,250}
+
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textcolor{navy}{ForensicBridge --- Project Report}}
+\rhead{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\lstset{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{lightgray},
+  xleftmargin=4pt,
+  framexleftmargin=4pt,
+  columns=fullflexible
+}
+
+\newcommand{\done}{\textcolor{teal}{\textbf{Done}}}
+\newcommand{\statpart}{\textcolor{orange}{\textbf{Partial}}}
+\newcommand{\open}{\textcolor{red!70!black}{\textbf{Open}}}
+
+% ==========================================================
+\begin{document}
+
+% ---------------- Title page ----------------
+\begin{titlepage}
+\centering
+\vspace*{2.5cm}
+{\color{teal}\rule{\textwidth}{2pt}}\\[0.6cm]
+{\Huge\bfseries\color{navy} ForensicBridge}\\[0.4cm]
+{\LARGE A Local Digital-Forensics Investigation Platform}\\[0.2cm]
+{\large Windows Artifact Analysis with DFIR-OGRE, MCP, and an AI Agent}\\[0.4cm]
+{\color{teal}\rule{\textwidth}{2pt}}\\[1.5cm]
+
+{\large\bfseries Project Report}\\[0.3cm]
+{\large What has been built so far, and what remains}\\[2.5cm]
+
+\begin{tabular}{rl}
+\textbf{Course:} & Digital Forensics (7\textsuperscript{th} Semester) \\[4pt]
+\textbf{Project type:} & Software development + research evaluation \\[4pt]
+\textbf{Status:} & Functionally working on real data; hardening pending \\[4pt]
+\textbf{Date:} & \today \\
+\end{tabular}
+
+\vfill
+{\small This report describes a tool for authorized/educational use on synthetic or authorized test material. It is not certified for operational evidence.}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ---------------- 1. Executive summary ----------------
+\section{Executive Summary}
+ForensicBridge is a \textbf{local digital-forensics tool} that helps an investigator turn raw Windows evidence files into a clear, reviewable case. The investigator registers evidence into a case; a safe, sandboxed parser reads the Windows artifacts and extracts structured records; the tool then builds a timeline, finds related records, and keeps a tamper-evident log of everything that happened. An optional AI assistant can read the parsed records and suggest findings, which a human must review before they are accepted.
+
+In simple terms: \emph{you give it a Windows log file, it tells you what happened on that computer, and it keeps proof that nothing was altered.}
+
+The project is now \textbf{functionally complete and verified on real data}, not mock data:
+\begin{itemize}[leftmargin=1.4em]
+  \item The full automated test suite passes \textbf{165 tests with 0 skipped}, using the real parser engine inside Docker containers.
+  \item A live run processed a \textbf{real public Windows attack sample} and produced correct, verifiable results.
+  \item The AI assistant, connected to a \textbf{real language model}, investigated the parsed data and returned three accurate findings that cited the exact source records.
+\end{itemize}
+What remains is mostly \emph{hardening and formal validation} --- for example, multiple-user login, an independent security review, and testing against a wider range of evidence formats. These are described in Section~\ref{sec:remaining}.
+
+% ---------------- 2. Introduction ----------------
+\section{Introduction}
+\subsection{Background}
+During a security incident on a Windows computer, investigators collect ``artifacts'' --- files the operating system leaves behind, such as event logs, program-execution records, and browser history. Reading these by hand is slow and error-prone, and it is easy to accidentally change a file and lose its evidential value. Investigators therefore need a tool that (a) parses these artifacts reliably, (b) proves the evidence was not altered, and (c) records every step for later scrutiny in court or review.
+
+\subsection{Problem statement}
+There was no single, local, easy-to-audit tool that combined a trusted Windows artifact parser with proper case management, an integrity-protected audit trail, and a modern assistant --- all running privately on the investigator's own machine without sending evidence to the cloud by default.
+
+\subsection{Project goal}
+To build \textbf{ForensicBridge}: a local platform that wraps the open-source \textbf{DFIR-OGRE} parser (by ANSSI, the French national cyber-security agency) with case management, chain-of-custody, timelines, correlations, reporting, a machine-readable tool interface (MCP), and a carefully bounded AI investigation agent.
+
+% ---------------- 3. Objectives ----------------
+\section{Objectives}
+The project set out to deliver the following. Each is revisited with its status in Section~\ref{sec:status}.
+\begin{enumerate}[leftmargin=1.6em]
+  \item Install and validate the DFIR-OGRE engine on real Windows artifacts.
+  \item Provide a restricted, case-scoped tool interface (an MCP server) for safe automation.
+  \item Implement case and evidence management with integrity checks, custody, and audit records.
+  \item Index the parsed records and build timelines and traceable correlations.
+  \item Add an AI investigation agent with explicit, per-use authorization before any data leaves the machine.
+  \item Implement security controls, reports, and validation.
+  \item Build a web interface following the five supplied design references.
+  \item Run end-to-end experiments on real data and document the results and limitations.
+\end{enumerate}
+
+% ---------------- 4. System architecture ----------------
+\section{System Architecture}
+ForensicBridge has four main layers that run entirely on the investigator's machine (loopback only).
+
+\begin{description}[leftmargin=0em,style=nextline]
+  \item[\textcolor{navy}{Web interface (frontend).}] A React + TypeScript single-page application (about 1{,}700 lines) with around ten pages: Dashboard, Cases, Evidence, Artifacts, Timeline, Reports, Audit Logs, Settings, and the Investigation workspace. It talks only to the local API and never stores evidence itself.
+  \item[\textcolor{navy}{Application server (backend).}] A Python 3.12 / FastAPI service (about 5{,}000 lines) exposing roughly 59 authenticated API routes. It handles cases, evidence, hashing, parsing orchestration, timelines, correlations, findings, reports, and audit.
+  \item[\textcolor{navy}{Parser workers (sandbox).}] The real DFIR-OGRE engine runs inside \textbf{restricted Docker containers} --- no network, read-only input, limited memory/CPU/time, and a size-bounded output channel. This isolates untrusted evidence from the host.
+  \item[\textcolor{navy}{Storage and audit.}] An SQLite database holds all case data and a \textbf{SHA-256-linked audit chain} that detects tampering.
+\end{description}
+
+Two further components provide automation and assistance:
+\begin{itemize}[leftmargin=1.4em]
+  \item An \textbf{MCP server} (Model Context Protocol) exposes 22 safe, read-mostly tools so external clients (and the AI agent) can query a case without an open command shell.
+  \item An \textbf{MCP-client AI agent} connects to an OpenAI-compatible model (NVIDIA Nemotron by default) to plan an investigation, call the safe tools, and propose findings --- only after the investigator explicitly consents.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{Technology stack}
+\label{tab:stack}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Layer} & \textbf{Technology} \\
+\midrule
+Frontend & React, TypeScript, Vite \\
+Backend & Python 3.12, FastAPI, Uvicorn \\
+Parser engine & DFIR-OGRE (ANSSI), run in Docker \\
+Storage & SQLite with SHA-256 audit chain \\
+Automation & MCP (Model Context Protocol) server + client \\
+AI model & NVIDIA Nemotron (OpenAI-compatible API) \\
+Reporting & ReportLab (PDF), JSON, CSV \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------- 5. What has been done ----------------
+\section{What Has Been Done}\label{sec:status}
+This section summarizes the delivered functionality in plain language.
+
+\subsection{Evidence handling and integrity}
+\begin{itemize}[leftmargin=1.4em]
+  \item Create cases and register evidence files; each file is copied and \textbf{hashed with SHA-256} on the way in.
+  \item \textbf{Verify} re-hashes the stored file at any time to prove it was not changed.
+  \item Investigators can record an \textbf{acquisition hash claim} and \textbf{chain-of-custody} events; conflicting claims are kept, not hidden.
+  \item Evidence metadata can be corrected, with before/after values written to the audit chain.
+  \item A single member can be safely imported from a ZIP archive, with its origin recorded.
+\end{itemize}
+
+\subsection{Parsing real Windows artifacts}
+The real DFIR-OGRE engine parses the following artifact types, each validated against known public samples:
+
+\begin{table}[h]
+\centering
+\caption{Supported Windows artifacts and parsers}
+\label{tab:parsers}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Artifact} & \textbf{Parser name} & \textbf{Example file} \\
+\midrule
+Windows Event Log & \texttt{evtx} & \texttt{*.evtx} \\
+Prefetch & \texttt{prefetch} & \texttt{*.pf} \\
+SRUM database & \texttt{srum} & \texttt{SRUDB.dat} \\
+Firefox history & \texttt{firefox\_history} & \texttt{places.sqlite} \\
+Registry (search terms) & \texttt{registry\_search} & \texttt{NTUSER.DAT} \\
+NTFS metadata (ORC CSV) & \texttt{ntfs\_info} & \texttt{NTFSInfo*.csv} \\
+EVTX + Prefetch collection & folder mode & 1--20 items from one host \\
+DFIR-ORC archive & \texttt{orc-evtx} & one unencrypted \texttt{.7z} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Analysis: timelines, correlations, and leads}
+\begin{itemize}[leftmargin=1.4em]
+  \item A deterministic, UTC-normalized \textbf{timeline} is built from supported timestamp fields, each row linked back to its source record and evidence.
+  \item \textbf{Correlations} group records that share a host, SID, filename, path, or URL --- presented as investigative \emph{leads}, not proof.
+  \item A \textbf{Windows logon-sequence review} flags repeated failed logons followed by a success (a possible brute-force pattern).
+  \item Records can be searched and filtered by type, host, time, event ID, or record number, and exported as JSON/CSV.
+\end{itemize}
+
+\subsection{The AI investigation agent}
+\begin{itemize}[leftmargin=1.4em]
+  \item The agent plans an investigation, calls only the safe MCP tools, and returns \textbf{candidate findings} that cite exact record IDs.
+  \item \textbf{Two separate consent gates}: one to allow data to leave the machine for the model, and one to approve each parser operation.
+  \item Candidate findings are always marked \textbf{pending human review}; a source-review step is required before acceptance.
+  \item Safeguards exist against oversized responses, malformed tool batches, and some prompt-injection phrasing, though these are not guarantees.
+\end{itemize}
+
+\subsection{Reporting and audit}
+\begin{itemize}[leftmargin=1.4em]
+  \item Reports freeze an \textbf{immutable snapshot} (evidence, hashes, findings, timeline totals, custody, AI-run summary, limitations) and export as \textbf{PDF, JSON, or CSV}.
+  \item Every action is written to a \textbf{SHA-256-linked audit chain}; a Verify action detects tampering, and checkpoints can be retained externally.
+\end{itemize}
+
+\subsection{Security design (local, single-operator)}
+\begin{itemize}[leftmargin=1.4em]
+  \item The service binds to \textbf{loopback only} (127.0.0.1) and requires a bearer token on every request.
+  \item Parsers run in \textbf{network-disabled, read-only, resource-limited} containers.
+  \item Model credentials are stored in \textbf{owner-only files} and are never returned by the API or written to the audit log.
+  \item HTTP responses carry hardening headers (Content-Security-Policy, \texttt{X-Frame-Options}, \texttt{nosniff}, \texttt{no-store}).
+\end{itemize}
+
+% ---------------- 6. Testing & results ----------------
+\section{Testing and Results on Real Data}
+The project was verified against \textbf{real} evidence and a \textbf{real} language model --- not mock data.
+
+\subsection{Automated test suite}
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{165 tests pass with 0 skipped}, running the real DFIR-OGRE engine inside Docker.
+  \item The native parser tests (EVTX, SRUM, Prefetch, folder, ORC, logon sequences) each launch real containers against real public fixtures.
+\end{itemize}
+
+\subsection{Live end-to-end run}
+A complete investigation was run through the real pipeline:
+\begin{enumerate}[leftmargin=1.6em]
+  \item Created a case and uploaded the public \texttt{kerberos\_pwd\_spray\_4771.evtx} attack sample.
+  \item The real parser produced \textbf{12 records}; the evidence re-hash \textbf{matched}, the timeline built, and the audit chain \textbf{verified}.
+  \item The real AI model investigated the records and returned \textbf{three accurate findings}, each citing the exact source record:
+  \begin{itemize}[leftmargin=1.4em]
+    \item Two Kerberos pre-authentication failures (Event ID 4771, code 0x18) --- one for the \texttt{Administrator} account and one for a \texttt{backdoor} account, both from source IP 172.16.66.1.
+    \item One Security-log-clear event (Event ID 1102) performed by user \texttt{a-jbrown}.
+  \end{itemize}
+  \item The findings were correctly left \textbf{pending human review}.
+\end{enumerate}
+
+\subsection{Reproducible installation}
+A fully pinned dependency lock (\texttt{requirements.lock}) was added and verified by installing into a fresh environment: no broken requirements, and every module imported successfully. This makes a clean install repeatable on another machine.
+
+\begin{table}[h]
+\centering
+\caption{Objective completion status}
+\label{tab:objstatus}
+\begin{tabular}{@{}p{0.72\textwidth}l@{}}
+\toprule
+\textbf{Objective} & \textbf{Status} \\
+\midrule
+1. Install and validate DFIR-OGRE on real artifacts & \done \\
+2. Restricted, case-scoped MCP tool interface & \done \\
+3. Case/evidence management, integrity, custody, audit & \done \\
+4. Indexed records, timelines, correlations & \done \\
+5. AI agent with explicit data-transfer authorization & \done \\
+6. Security controls, reports, validation & \statpart \\
+7. Web interface following the five references & \statpart \\
+8. End-to-end experiments on real data & \done \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------- 7. What is left ----------------
+\section{What Is Left}\label{sec:remaining}
+The core tool works on real data. The remaining items are improvements, hardening, and formal validation rather than broken features.
+
+\begin{description}[leftmargin=0em,style=nextline]
+  \item[\statpart\ Multiple-user accounts and authorization.] Local user accounts with registration, login and per-user sessions (scrypt-hashed passwords) are now implemented. Per-user \emph{case-level} authorization is still open: every account can reach all cases in the data directory, as before.
+  \item[\done\ Broader evidence-format coverage.] Beyond the six validated Windows artifacts, the tool now parses network captures (pcap/pcapng), raw disk images (MBR/GPT), Windows shortcuts (LNK), and memory images (format triage), each with tests.
+  \item[\done\ Representative ground-truth evaluation.] A labeled ground-truth suite with known-correct answers (a real Kerberos password-spray attack sample plus benign baselines) and an automatic scorer now \emph{measure} accuracy: the latest run recovered every labeled malicious event (100\% key-event recall) and matched all known counts, timelines and logon-sequence results (check accuracy 1.0). It remains a small suite, not yet a large corpus of many incidents.
+  \item[\statpart\ AI reliability.] The assistant's guards were strengthened: unscoped whole-dataset and absence claims (``no evidence of\ldots'', ``in the entire dataset'') are now detected and either flagged for review or omitted from candidate findings, unless the statement is scoped to the records actually returned. Outputs still always require human review and are not a substitute for an investigator.
+  \item[\statpart\ Pixel-perfect UI.] The shared design system (cards, colours, typography, navigation, tables, badges) was refined to track the references closely, nested scrollbars were removed, and several frontend state bugs were fixed. Exact pixel equivalence is still not claimed, because the references contain illustrative fabricated figures (trend deltas, severity and attack-chain scores) that the tool deliberately does not present as real data.
+  \item[\open\ Independent security assessment.] The security controls have not been reviewed by an independent third party; this is needed before any sensitive use.
+  \item[\statpart\ Hostile-local-user hardening.] The tool assumes the local machine and its data directory are trusted. Protection against a malicious local user is incomplete.
+\end{description}
+
+% ---------------- 8. Limitations ----------------
+\section{Limitations}
+\begin{itemize}[leftmargin=1.4em]
+  \item For \textbf{synthetic or authorized test material only}; not certified for operational/courtroom evidence.
+  \item A hash match proves matching bytes, \emph{not} acquisition provenance or full forensic soundness.
+  \item The audit chain is unkeyed: it detects accidental or careless tampering, but a determined attacker with write access could recompute it unless an external checkpoint is kept.
+  \item AI findings are \textbf{leads}, never conclusions.
+\end{itemize}
+
+% ---------------- 9. Conclusion ----------------
+\section{Conclusion}
+ForensicBridge successfully demonstrates a complete, working digital-forensics pipeline running privately on a local machine: real Windows artifacts are parsed by a trusted engine inside a sandbox, turned into searchable records and timelines, verified for integrity, and documented with a tamper-evident audit trail --- optionally assisted by an AI agent under strict human control. The system has been verified end-to-end on real data, including a live model investigation that produced accurate, cited findings.
+
+The remaining work is primarily about \emph{maturing} the tool for wider and more sensitive use: multi-user access control, independent security review, broader evidence support, and large-scale accuracy evaluation. With the foundation now proven on real data, these are clear, well-scoped next steps rather than open research questions.
+
+% ---------------- Appendix ----------------
+\appendix
+\section{How to Run the Tool (Quick Start)}
+\begin{lstlisting}[language=bash]
+# From the project root:
+export FORENSICBRIDGE_API_TOKEN="<a strong token of 32+ characters>"
+export FORENSICBRIDGE_OGRE_IMAGE=sha256:<ogre worker image id>
+export FORENSICBRIDGE_SRUM_IMAGE=sha256:<srum worker image id>
+scripts/run-local.sh
+# Then open http://127.0.0.1:8765 and paste the token.
+\end{lstlisting}
+
+\section{Figures (optional)}
+Screenshots of the interface (for example the Dashboard, Evidence Explorer, and
+Timeline) can be added here. Upload the image files to Overleaf and uncomment:
+\begin{lstlisting}[language=TeX]
+% \begin{figure}[h]
+%   \centering
+%   \includegraphics[width=0.9\textwidth]{dashboard.png}
+%   \caption{ForensicBridge Dashboard.}
+% \end{figure}
+\end{lstlisting}
+
+\end{document}

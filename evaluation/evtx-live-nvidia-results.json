@@ -1,0 +1,110 @@
+{
+  "schema": "forensicbridge.fixture-evaluation.v1",
+  "recorded_at": "2026-11-27T10:18:19.321783+00:00",
+  "fixture_sha256": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab",
+  "ground_truth": {
+    "event_record_id": 1,
+    "event_id": 403,
+    "timestamp": "2016-04-26T21:30:13.520562+00:00",
+    "record_count": 123
+  },
+  "environment": {
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpu_count": 8,
+    "image": "sha256:f311734f09dad6a389d08ec97671d5d131b3ac6e1d795e99c442eb3300b0de7f"
+  },
+  "direct_cli": [
+    {
+      "seconds": 1.0660118700016028,
+      "record_count": 123,
+      "expected_record_found": true,
+      "expected_count_met": true,
+      "source_hash_unchanged": true
+    }
+  ],
+  "mcp": [
+    {
+      "seconds": 5.06758534599976,
+      "tools_discovered": 22,
+      "tool_calls": 2,
+      "parser_status": "completed",
+      "parser_record_count": 123,
+      "search_truncated": false,
+      "all_records_traceable": true,
+      "record_count": 123,
+      "expected_record_found": true,
+      "expected_count_met": true,
+      "evidence_hash_match": true
+    }
+  ],
+  "security_probes": {
+    "unsupported_parser_rejected": true,
+    "host_metacharacters_rejected": true,
+    "cross_case_evidence_rejected": true
+  },
+  "model": {
+    "status": "awaiting_review",
+    "seconds": 36.39795899800083,
+    "summary": "Event record 1 in kernel_pnp.evtx has been located. It is Event ID 403 from the Microsoft-Windows-Kernel-PnP/Configuration channel, timestamped 2016-04-26T21:30:13.520562+00:00. The record describes a device installation (ROOT\\ACPI_HAL\\0000, hal.inf) by the SYSTEM account.",
+    "error": null,
+    "tool_requests": [
+      {
+        "tool": "list_case_evidence",
+        "purpose": "planning inventory"
+      },
+      {
+        "tool": "verify_evidence",
+        "purpose": "model request"
+      },
+      {
+        "tool": "process_ogre",
+        "purpose": "model request"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request"
+      },
+      {
+        "tool": "get_artifact_record",
+        "purpose": "model request"
+      }
+    ],
+    "successful_parser_calls": 1,
+    "tool_rejections": 0,
+    "candidate_findings": 1,
+    "rejected_findings": 0,
+    "expected_record_reference_delivered": true,
+    "expected_record_cited_in_candidate": true,
+    "note": "Citation is not proof that the narrative is accurate or supported; human review is required.",
+    "evidence_hash_match": true
+  },
+  "limitations": [
+    "Automated direct CLI is not a timed human investigation.",
+    "One public fixture and one known record cannot establish general forensic accuracy.",
+    "Timing is environment-dependent and excludes setup and evidence registration.",
+    "No claim of performance improvement is made.",
+    "Hash matching is not proof of complete forensic soundness.",
+    "Security probes exercise three rejection cases only; prompt-injection resilience and comprehensive security are not established."
+  ],
+  "audit_chain": {
+    "valid": true,
+    "entries_checked": 57,
+    "head_hash": "6de5700fee7bc50d01f8e2171df0fe6fd6e9822358c447cad5cc9e8966ab7888",
+    "checkpoint_match": null,
+    "limitation": "An independently protected checkpoint detects changes only through its recorded sequence; later truncation remains undetectable."
+  },
+  "fixture_hash_after": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab"
+}

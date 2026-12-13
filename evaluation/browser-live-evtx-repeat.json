@@ -1,0 +1,124 @@
+{
+  "status": "awaiting_review",
+  "summary": "Event record 1 from kernel_pnp.evtx was located and examined. The record is a Microsoft-Windows-Kernel-PnP/Configuration event (Event ID 403) timestamped 2016-04-26T21:30:13.520562+00:00, indicating a HAL driver load. Source evidence and parser run identifiers are cited.",
+  "candidates": [
+    {
+      "evidence_ids": [
+        "74436a48-659e-4a14-822f-e36034461a31"
+      ],
+      "narrative": "The first event record in the Kernel-PnP Configuration log has Event ID 403 and timestamp 2016-04-26T21:30:13.520562+00:00. The event describes the loading of the HAL driver (hal.inf, version 10.0.10586.0) for device ROOT\\ACPI_HAL\\0000. The source computer name in the event is MINWINPC; the processing host label was browser-fixture.",
+      "record_ids": [
+        "d89577d3-1ebc-485f-93ac-1eb9b2e57e39"
+      ],
+      "title": "Event record 1 located in kernel_pnp.evtx"
+    }
+  ],
+  "tool_requests": [
+    {
+      "tool": "list_case_evidence",
+      "arguments": {
+        "case_id": "0cc7b266-2ece-4e6f-8486-56bb9d9f5bc6"
+      }
+    },
+    {
+      "tool": "verify_evidence",
+      "arguments": {
+        "case_id": "0cc7b266-2ece-4e6f-8486-56bb9d9f5bc6",
+        "evidence_id": "74436a48-659e-4a14-822f-e36034461a31"
+      }
+    },
+    {
+      "tool": "process_ogre",
+      "arguments": {
+        "case_id": "0cc7b266-2ece-4e6f-8486-56bb9d9f5bc6",
+        "evidence_id": "74436a48-659e-4a14-822f-e36034461a31",
+        "host": "browser-fixture",
+        "parser": "evtx"
+      }
+    },
+    {
+      "tool": "search_artifact_records",
+      "arguments": {
+        "case_id": "0cc7b266-2ece-4e6f-8486-56bb9d9f5bc6",
+        "data_type": "windows_events",
+        "event_record_number": 1,
+        "limit": 10
+      }
+    },
+    {
+      "tool": "get_artifact_record",
+      "arguments": {
+        "case_id": "0cc7b266-2ece-4e6f-8486-56bb9d9f5bc6",
+        "record_id": "d89577d3-1ebc-485f-93ac-1eb9b2e57e39"
+      }
+    }
+  ],
+  "report_review": "pending",
+  "report_includes_run": true,
+  "hash_match": true,
+  "audit_valid": true,
+  "limitations": [
+    "One public fixture and one browser run do not establish broad reliability.",
+    "The report and candidates remain unreviewed."
+  ],
+  "fixture_sha256": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab",
+  "cited_record_snapshots": [
+    {
+      "id": "d89577d3-1ebc-485f-93ac-1eb9b2e57e39",
+      "evidence_id": "74436a48-659e-4a14-822f-e36034461a31",
+      "run_id": "deaf7b3b-889a-478f-95c2-a6abb22bd4f9",
+      "output_file": "ogre.windows_events.jsonl",
+      "line": 1,
+      "record": {
+        "timestamp": "2016-04-26T21:30:13.520562+00:00",
+        "system": {
+          "security": {
+            "user_id": "S-1-5-18"
+          },
+          "time_created": {
+            "system_time": "2016-04-26T21:30:13.520562+00:00"
+          },
+          "provider": {
+            "provider_name": "Microsoft-Windows-Kernel-PnP",
+            "guid": "9c205a39-1250-487d-abd7-e831c6290539"
+          },
+          "execution": {
+            "process_id": 4,
+            "thread_id": 8
+          },
+          "event_record_id": 1,
+          "computer": "MINWINPC",
+          "event_id": 403,
+          "Channel": "Microsoft-Windows-Kernel-PnP/Configuration",
+          "Version": 0,
+          "Level": 3,
+          "Task": 0,
+          "Opcode": 0,
+          "Keywords": "0x4000000000000000"
+        },
+        "event_data": {
+          "class_guid": "4d36e966-e325-11ce-bfc1-08002be10318",
+          "DeviceInstanceId": "ROOT\\ACPI_HAL\\0000",
+          "DriverName": "hal.inf",
+          "ParentDeviceInstanceId": "HTREE\\ROOT\\0",
+          "DriverDate": "06/21/2006",
+          "DriverVersion": "10.0.10586.0",
+          "DriverProvider": "Microsoft",
+          "DriverInbox": true,
+          "DriverSection": "ACPI_AMD64_HAL",
+          "DriverRank": "0xff0000",
+          "MatchingDeviceId": "acpiapic",
+          "OutrankedDrivers": "",
+          "DeviceUpdated": false,
+          "Status": "0x0"
+        },
+        "ogre_md": {
+          "computer": "browser-fixture",
+          "data_type": "windows_events",
+          "archive_filename": "/input/evidence"
+        }
+      }
+    }
+  ],
+  "expected_event_in_cited_record": true
+}

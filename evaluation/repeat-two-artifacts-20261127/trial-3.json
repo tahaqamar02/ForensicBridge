@@ -1,0 +1,1199 @@
+{
+  "schema": "forensicbridge.api-investigation.v1",
+  "recorded_at": "2026-11-27T15:11:36.431423+00:00",
+  "fixture_sha256": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab",
+  "elapsed_seconds": 42.888490317000105,
+  "status": "awaiting_review",
+  "error": null,
+  "summary": "Processed both approved artifacts. For the EVTX artifact (kernel_pnp.evtx), event record 1 was located and its event ID and timestamp identified. For the Prefetch artifact (CMD.EXE-6D6290C5.pf), the executable name and recorded run count were identified. These are independent test artifacts and no relationship is assumed.",
+  "agent_assessment": {
+    "tool_requests": [
+      {
+        "tool": "list_case_evidence",
+        "purpose": "planning inventory"
+      },
+      {
+        "tool": "process_ogre",
+        "purpose": "model request"
+      },
+      {
+        "tool": "process_ogre",
+        "purpose": "model request"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request",
+        "event_filters": {
+          "event_record_number": 1
+        },
+        "search_parameters": {
+          "data_type": "windows_events",
+          "limit": 1
+        },
+        "search_result": {
+          "is_error": false,
+          "record_count": 1,
+          "truncated": false,
+          "agent_context_truncated": false,
+          "raw_json_omitted_for_context": false,
+          "next_offset": null
+        }
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request",
+        "event_filters": {},
+        "search_parameters": {
+          "data_type": "prefetch",
+          "limit": 5
+        },
+        "search_result": {
+          "is_error": false,
+          "record_count": 4,
+          "truncated": true,
+          "agent_context_truncated": true,
+          "raw_json_omitted_for_context": true,
+          "next_offset": 4
+        }
+      }
+    ],
+    "successful_parser_calls": 2,
+    "tool_rejections": 0,
+    "candidate_findings": 2,
+    "rejected_findings": 0,
+    "expected_record_reference_delivered": true,
+    "expected_record_cited_in_candidate": true,
+    "review_candidates": [
+      {
+        "evidence_ids": [
+          "0717d0aa-0fed-4959-840c-f6149c93cf16"
+        ],
+        "narrative": "The first event record (event_record_number=1) in the parsed kernel_pnp.evtx artifact has event ID 403 and timestamp 2016-04-26T21:30:13.520562+00:00. This event originates from the Microsoft-Windows-Kernel-PnP/Configuration channel and indicates a device configuration activity (class_guid 4d36e966-e325-11ce-bfc1-08002be10318).",
+        "record_ids": [
+          "51e56ef6-a035-4744-876f-406d984696e6"
+        ],
+        "title": "EVTX Artifact - Event Record 1 Details"
+      },
+      {
+        "evidence_ids": [
+          "d0d2ab8d-7817-4a62-ac4b-f0d98a0afd95"
+        ],
+        "narrative": "The parsed CMD.EXE-6D6290C5.pf Prefetch artifact records executable CMD.EXE with a run_count of 5. The most recent run_date recorded is 2023-05-15T08:40:54.446173+00:00. Path hints reference \\WINDOWS\\SYSWOW64\\CMD.EXE.",
+        "record_ids": [
+          "77ea42ec-c0e6-4c28-8af5-622fff04349a"
+        ],
+        "title": "Prefetch Artifact - Executable and Run Count"
+      }
+    ],
+    "review_records": [
+      {
+        "id": "51e56ef6-a035-4744-876f-406d984696e6",
+        "case_id": "c2a6209e-6b4c-43e0-8420-7cf27f8fda7f",
+        "evidence_id": "0717d0aa-0fed-4959-840c-f6149c93cf16",
+        "run_id": "744c1857-edc9-4c1a-b208-05982bdb1676",
+        "data_type": "windows_events",
+        "output_file": "ogre.windows_events.jsonl",
+        "line": 1,
+        "record": {
+          "timestamp": "2016-04-26T21:30:13.520562+00:00",
+          "system": {
+            "security": {
+              "user_id": "S-1-5-18"
+            },
+            "time_created": {
+              "system_time": "2016-04-26T21:30:13.520562+00:00"
+            },
+            "provider": {
+              "provider_name": "Microsoft-Windows-Kernel-PnP",
+              "guid": "9c205a39-1250-487d-abd7-e831c6290539"
+            },
+            "execution": {
+              "process_id": 4,
+              "thread_id": 8
+            },
+            "event_record_id": 1,
+            "computer": "MINWINPC",
+            "event_id": 403,
+            "Channel": "Microsoft-Windows-Kernel-PnP/Configuration",
+            "Version": 0,
+            "Level": 3,
+            "Task": 0,
+            "Opcode": 0,
+            "Keywords": "0x4000000000000000"
+          },
+          "event_data": {
+            "class_guid": "4d36e966-e325-11ce-bfc1-08002be10318",
+            "DeviceInstanceId": "ROOT\\ACPI_HAL\\0000",
+            "DriverName": "hal.inf",
+            "ParentDeviceInstanceId": "HTREE\\ROOT\\0",
+            "DriverDate": "06/21/2006",
+            "DriverVersion": "10.0.10586.0",
+            "DriverProvider": "Microsoft",
+            "DriverInbox": true,
+            "DriverSection": "ACPI_AMD64_HAL",
+            "DriverRank": "0xff0000",
+            "MatchingDeviceId": "acpiapic",
+            "OutrankedDrivers": "",
+            "DeviceUpdated": false,
+            "Status": "0x0"
+          },
+          "ogre_md": {
+            "computer": "evaluation-host",
+            "data_type": "windows_events",
+            "archive_filename": "/input/evidence"
+          }
+        },
+        "reference_delivered": true
+      }
+    ],
+    "note": "Citation is not proof that the narrative is accurate or supported; human review is required."
+  },
+  "final_synthesis_requested": false,
+  "report_review": "pending",
+  "report_includes_run": true,
+  "report_includes_candidate": true,
+  "json_export_matches_run": true,
+  "pdf_contains_run_id": true,
+  "pdf_bytes": 93269,
+  "evidence_hash_match": true,
+  "audit_chain_valid": true,
+  "limitations": [
+    "Two independently sourced public fixtures do not establish general accuracy or a shared incident.",
+    "The API is exercised in process using ASGI, not through a browser or network server.",
+    "The report and any candidates remain pending human review; a citation does not establish correctness.",
+    "Measurements include different work than previous direct or MCP-only trials."
+  ],
+  "prefetch_assessment": {
+    "fixture_sha256": "05d1cae985440b8404f85f3e279cedacf94ec1fd0bc24e5c8d3a938e538aeaba",
+    "evidence_hash_match": true,
+    "review_records": [
+      {
+        "id": "45fa347e-5c9f-4e14-b3d5-169b6e82780f",
+        "evidence_id": "d0d2ab8d-7817-4a62-ac4b-f0d98a0afd95",
+        "run_id": "1fff6ea6-5d0b-4dd1-b1ad-5ee43a3eda75",
+        "output_file": "ogre.prefetch.jsonl",
+        "line": 4,
+        "record": {
+          "executable": "CMD.EXE",
+          "version": "30",
+          "prefetch_hash": 1835176133,
+          "run_count": 5,
+          "run_date": "2023-05-15T04:09:35.376210+00:00",
+          "file_count": 35,
+          "files": [
+            {
+              "index": 0,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\NTDLL.DLL",
+              "frn": "0x000100000000BABC",
+              "sequence_number": 1,
+              "record_number": 47804
+            },
+            {
+              "index": 1,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\WOW64.DLL",
+              "frn": "0x000100000000C152",
+              "sequence_number": 1,
+              "record_number": 49490
+            },
+            {
+              "index": 2,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\WOW64WIN.DLL",
+              "frn": "0x000100000000C15E",
+              "sequence_number": 1,
+              "record_number": 49502
+            },
+            {
+              "index": 3,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\KERNEL32.DLL",
+              "frn": "0x000100000000B805",
+              "sequence_number": 1,
+              "record_number": 47109
+            },
+            {
+              "index": 4,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\KERNEL32.DLL",
+              "frn": "0x000100000000EE63",
+              "sequence_number": 1,
+              "record_number": 61027
+            },
+            {
+              "index": 5,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\USER32.DLL",
+              "frn": "0x000100000000BF1D",
+              "sequence_number": 1,
+              "record_number": 48925
+            },
+            {
+              "index": 6,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\WOW64CPU.DLL",
+              "frn": "0x000100000000C142",
+              "sequence_number": 1,
+              "record_number": 49474
+            },
+            {
+              "index": 7,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\NTDLL.DLL",
+              "frn": "0x000100000000F056",
+              "sequence_number": 1,
+              "record_number": 61526
+            },
+            {
+              "index": 8,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\CMD.EXE",
+              "frn": "0x000100000000EAF6",
+              "sequence_number": 1,
+              "record_number": 60150
+            },
+            {
+              "index": 9,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\KERNELBASE.DLL",
+              "frn": "0x000100000000EE98",
+              "sequence_number": 1,
+              "record_number": 61080
+            },
+            {
+              "index": 10,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\LOCALE.NLS",
+              "frn": "0x000100000000B82D",
+              "sequence_number": 1,
+              "record_number": 47149
+            },
+            {
+              "index": 11,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\MSVCRT.DLL",
+              "frn": "0x000100000000EF8B",
+              "sequence_number": 1,
+              "record_number": 61323
+            },
+            {
+              "index": 12,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\COMBASE.DLL",
+              "frn": "0x000100000000EB66",
+              "sequence_number": 1,
+              "record_number": 60262
+            },
+            {
+              "index": 13,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\UCRTBASE.DLL",
+              "frn": "0x000100000000F268",
+              "sequence_number": 1,
+              "record_number": 62056
+            },
+            {
+              "index": 14,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\RPCRT4.DLL",
+              "frn": "0x000100000000F134",
+              "sequence_number": 1,
+              "record_number": 61748
+            },
+            {
+              "index": 15,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\GLOBALIZATION\\SORTING\\SORTDEFAULT.NLS",
+              "frn": "0x0001000000009292",
+              "sequence_number": 1,
+              "record_number": 37522
+            },
+            {
+              "index": 16,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\SECHOST.DLL",
+              "frn": "0x000100000000F152",
+              "sequence_number": 1,
+              "record_number": 61778
+            },
+            {
+              "index": 17,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\$MFT"
+            },
+            {
+              "index": 18,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\WINBRAND.DLL",
+              "frn": "0x000100000000F2D7",
+              "sequence_number": 1,
+              "record_number": 62167
+            },
+            {
+              "index": 19,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\BRANDING\\BASEBRD\\BASEBRD.DLL",
+              "frn": "0x0001000000008EAF",
+              "sequence_number": 1,
+              "record_number": 36527
+            },
+            {
+              "index": 20,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\BRANDING\\BASEBRD\\EN-US\\BASEBRD.DLL.MUI",
+              "frn": "0x0001000000008EA8",
+              "sequence_number": 1,
+              "record_number": 36520
+            },
+            {
+              "index": 21,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\WLDP.DLL",
+              "frn": "0x000100000000F3B2",
+              "sequence_number": 1,
+              "record_number": 62386
+            },
+            {
+              "index": 22,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\ADVAPI32.DLL",
+              "frn": "0x000100000000EA3C",
+              "sequence_number": 1,
+              "record_number": 59964
+            },
+            {
+              "index": 23,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\EN-US\\CMD.EXE.MUI",
+              "frn": "0x000100000000CA88",
+              "sequence_number": 1,
+              "record_number": 51848
+            },
+            {
+              "index": 24,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\CMDEXT.DLL",
+              "frn": "0x000100000000EAE9",
+              "sequence_number": 1,
+              "record_number": 60137
+            },
+            {
+              "index": 25,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\DFSC.SYS",
+              "frn": "0x000100000000C3B7",
+              "sequence_number": 1,
+              "record_number": 50103
+            },
+            {
+              "index": 26,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\MRXSMB20.SYS",
+              "frn": "0x000100000000C433",
+              "sequence_number": 1,
+              "record_number": 50227
+            },
+            {
+              "index": 27,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\RDBSS.SYS",
+              "frn": "0x000100000000C488",
+              "sequence_number": 1,
+              "record_number": 50312
+            },
+            {
+              "index": 28,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\RDPDR.SYS"
+            },
+            {
+              "index": 29,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\MRXSMB.SYS"
+            },
+            {
+              "index": 30,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\CSC.SYS"
+            },
+            {
+              "index": 31,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\REG.EXE"
+            },
+            {
+              "index": 32,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\NETSH.EXE"
+            },
+            {
+              "index": 33,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\CONDRV.SYS"
+            },
+            {
+              "index": 34,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\CONHOST.EXE"
+            }
+          ],
+          "volume_count": 1,
+          "volumes": [
+            {
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}",
+              "serial_number": 3695533444,
+              "creation_time": "2022-11-23T01:16:52.550359+00:00"
+            }
+          ],
+          "path_hints": [
+            "\\WINDOWS\\SYSWOW64\\CMD.EXE"
+          ],
+          "ogre_md": {
+            "computer": "evaluation-host",
+            "data_type": "prefetch",
+            "archive_filename": "/input/evidence"
+          }
+        },
+        "reference_delivered": true,
+        "cited": false
+      },
+      {
+        "id": "77ea42ec-c0e6-4c28-8af5-622fff04349a",
+        "evidence_id": "d0d2ab8d-7817-4a62-ac4b-f0d98a0afd95",
+        "run_id": "1fff6ea6-5d0b-4dd1-b1ad-5ee43a3eda75",
+        "output_file": "ogre.prefetch.jsonl",
+        "line": 1,
+        "record": {
+          "executable": "CMD.EXE",
+          "version": "30",
+          "prefetch_hash": 1835176133,
+          "run_count": 5,
+          "run_date": "2023-05-15T08:40:54.446173+00:00",
+          "file_count": 35,
+          "files": [
+            {
+              "index": 0,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\NTDLL.DLL",
+              "frn": "0x000100000000BABC",
+              "sequence_number": 1,
+              "record_number": 47804
+            },
+            {
+              "index": 1,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\WOW64.DLL",
+              "frn": "0x000100000000C152",
+              "sequence_number": 1,
+              "record_number": 49490
+            },
+            {
+              "index": 2,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\WOW64WIN.DLL",
+              "frn": "0x000100000000C15E",
+              "sequence_number": 1,
+              "record_number": 49502
+            },
+            {
+              "index": 3,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\KERNEL32.DLL",
+              "frn": "0x000100000000B805",
+              "sequence_number": 1,
+              "record_number": 47109
+            },
+            {
+              "index": 4,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\KERNEL32.DLL",
+              "frn": "0x000100000000EE63",
+              "sequence_number": 1,
+              "record_number": 61027
+            },
+            {
+              "index": 5,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\USER32.DLL",
+              "frn": "0x000100000000BF1D",
+              "sequence_number": 1,
+              "record_number": 48925
+            },
+            {
+              "index": 6,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\WOW64CPU.DLL",
+              "frn": "0x000100000000C142",
+              "sequence_number": 1,
+              "record_number": 49474
+            },
+            {
+              "index": 7,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\NTDLL.DLL",
+              "frn": "0x000100000000F056",
+              "sequence_number": 1,
+              "record_number": 61526
+            },
+            {
+              "index": 8,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\CMD.EXE",
+              "frn": "0x000100000000EAF6",
+              "sequence_number": 1,
+              "record_number": 60150
+            },
+            {
+              "index": 9,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\KERNELBASE.DLL",
+              "frn": "0x000100000000EE98",
+              "sequence_number": 1,
+              "record_number": 61080
+            },
+            {
+              "index": 10,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\LOCALE.NLS",
+              "frn": "0x000100000000B82D",
+              "sequence_number": 1,
+              "record_number": 47149
+            },
+            {
+              "index": 11,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\MSVCRT.DLL",
+              "frn": "0x000100000000EF8B",
+              "sequence_number": 1,
+              "record_number": 61323
+            },
+            {
+              "index": 12,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\COMBASE.DLL",
+              "frn": "0x000100000000EB66",
+              "sequence_number": 1,
+              "record_number": 60262
+            },
+            {
+              "index": 13,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\UCRTBASE.DLL",
+              "frn": "0x000100000000F268",
+              "sequence_number": 1,
+              "record_number": 62056
+            },
+            {
+              "index": 14,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\RPCRT4.DLL",
+              "frn": "0x000100000000F134",
+              "sequence_number": 1,
+              "record_number": 61748
+            },
+            {
+              "index": 15,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\GLOBALIZATION\\SORTING\\SORTDEFAULT.NLS",
+              "frn": "0x0001000000009292",
+              "sequence_number": 1,
+              "record_number": 37522
+            },
+            {
+              "index": 16,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\SECHOST.DLL",
+              "frn": "0x000100000000F152",
+              "sequence_number": 1,
+              "record_number": 61778
+            },
+            {
+              "index": 17,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\$MFT"
+            },
+            {
+              "index": 18,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\WINBRAND.DLL",
+              "frn": "0x000100000000F2D7",
+              "sequence_number": 1,
+              "record_number": 62167
+            },
+            {
+              "index": 19,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\BRANDING\\BASEBRD\\BASEBRD.DLL",
+              "frn": "0x0001000000008EAF",
+              "sequence_number": 1,
+              "record_number": 36527
+            },
+            {
+              "index": 20,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\BRANDING\\BASEBRD\\EN-US\\BASEBRD.DLL.MUI",
+              "frn": "0x0001000000008EA8",
+              "sequence_number": 1,
+              "record_number": 36520
+            },
+            {
+              "index": 21,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\WLDP.DLL",
+              "frn": "0x000100000000F3B2",
+              "sequence_number": 1,
+              "record_number": 62386
+            },
+            {
+              "index": 22,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\ADVAPI32.DLL",
+              "frn": "0x000100000000EA3C",
+              "sequence_number": 1,
+              "record_number": 59964
+            },
+            {
+              "index": 23,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\EN-US\\CMD.EXE.MUI",
+              "frn": "0x000100000000CA88",
+              "sequence_number": 1,
+              "record_number": 51848
+            },
+            {
+              "index": 24,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\CMDEXT.DLL",
+              "frn": "0x000100000000EAE9",
+              "sequence_number": 1,
+              "record_number": 60137
+            },
+            {
+              "index": 25,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\DFSC.SYS",
+              "frn": "0x000100000000C3B7",
+              "sequence_number": 1,
+              "record_number": 50103
+            },
+            {
+              "index": 26,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\MRXSMB20.SYS",
+              "frn": "0x000100000000C433",
+              "sequence_number": 1,
+              "record_number": 50227
+            },
+            {
+              "index": 27,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\RDBSS.SYS",
+              "frn": "0x000100000000C488",
+              "sequence_number": 1,
+              "record_number": 50312
+            },
+            {
+              "index": 28,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\RDPDR.SYS"
+            },
+            {
+              "index": 29,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\MRXSMB.SYS"
+            },
+            {
+              "index": 30,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\CSC.SYS"
+            },
+            {
+              "index": 31,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\REG.EXE"
+            },
+            {
+              "index": 32,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\NETSH.EXE"
+            },
+            {
+              "index": 33,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\CONDRV.SYS"
+            },
+            {
+              "index": 34,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\CONHOST.EXE"
+            }
+          ],
+          "volume_count": 1,
+          "volumes": [
+            {
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}",
+              "serial_number": 3695533444,
+              "creation_time": "2022-11-23T01:16:52.550359+00:00"
+            }
+          ],
+          "path_hints": [
+            "\\WINDOWS\\SYSWOW64\\CMD.EXE"
+          ],
+          "ogre_md": {
+            "computer": "evaluation-host",
+            "data_type": "prefetch",
+            "archive_filename": "/input/evidence"
+          }
+        },
+        "reference_delivered": true,
+        "cited": true
+      },
+      {
+        "id": "c649deda-5604-4c18-b415-f345bcac85d7",
+        "evidence_id": "d0d2ab8d-7817-4a62-ac4b-f0d98a0afd95",
+        "run_id": "1fff6ea6-5d0b-4dd1-b1ad-5ee43a3eda75",
+        "output_file": "ogre.prefetch.jsonl",
+        "line": 3,
+        "record": {
+          "executable": "CMD.EXE",
+          "version": "30",
+          "prefetch_hash": 1835176133,
+          "run_count": 5,
+          "run_date": "2023-05-15T08:40:54.108794+00:00",
+          "file_count": 35,
+          "files": [
+            {
+              "index": 0,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\NTDLL.DLL",
+              "frn": "0x000100000000BABC",
+              "sequence_number": 1,
+              "record_number": 47804
+            },
+            {
+              "index": 1,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\WOW64.DLL",
+              "frn": "0x000100000000C152",
+              "sequence_number": 1,
+              "record_number": 49490
+            },
+            {
+              "index": 2,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\WOW64WIN.DLL",
+              "frn": "0x000100000000C15E",
+              "sequence_number": 1,
+              "record_number": 49502
+            },
+            {
+              "index": 3,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\KERNEL32.DLL",
+              "frn": "0x000100000000B805",
+              "sequence_number": 1,
+              "record_number": 47109
+            },
+            {
+              "index": 4,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\KERNEL32.DLL",
+              "frn": "0x000100000000EE63",
+              "sequence_number": 1,
+              "record_number": 61027
+            },
+            {
+              "index": 5,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\USER32.DLL",
+              "frn": "0x000100000000BF1D",
+              "sequence_number": 1,
+              "record_number": 48925
+            },
+            {
+              "index": 6,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\WOW64CPU.DLL",
+              "frn": "0x000100000000C142",
+              "sequence_number": 1,
+              "record_number": 49474
+            },
+            {
+              "index": 7,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\NTDLL.DLL",
+              "frn": "0x000100000000F056",
+              "sequence_number": 1,
+              "record_number": 61526
+            },
+            {
+              "index": 8,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\CMD.EXE",
+              "frn": "0x000100000000EAF6",
+              "sequence_number": 1,
+              "record_number": 60150
+            },
+            {
+              "index": 9,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\KERNELBASE.DLL",
+              "frn": "0x000100000000EE98",
+              "sequence_number": 1,
+              "record_number": 61080
+            },
+            {
+              "index": 10,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\LOCALE.NLS",
+              "frn": "0x000100000000B82D",
+              "sequence_number": 1,
+              "record_number": 47149
+            },
+            {
+              "index": 11,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\MSVCRT.DLL",
+              "frn": "0x000100000000EF8B",
+              "sequence_number": 1,
+              "record_number": 61323
+            },
+            {
+              "index": 12,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\COMBASE.DLL",
+              "frn": "0x000100000000EB66",
+              "sequence_number": 1,
+              "record_number": 60262
+            },
+            {
+              "index": 13,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\UCRTBASE.DLL",
+              "frn": "0x000100000000F268",
+              "sequence_number": 1,
+              "record_number": 62056
+            },
+            {
+              "index": 14,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\RPCRT4.DLL",
+              "frn": "0x000100000000F134",
+              "sequence_number": 1,
+              "record_number": 61748
+            },
+            {
+              "index": 15,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\GLOBALIZATION\\SORTING\\SORTDEFAULT.NLS",
+              "frn": "0x0001000000009292",
+              "sequence_number": 1,
+              "record_number": 37522
+            },
+            {
+              "index": 16,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\SECHOST.DLL",
+              "frn": "0x000100000000F152",
+              "sequence_number": 1,
+              "record_number": 61778
+            },
+            {
+              "index": 17,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\$MFT"
+            },
+            {
+              "index": 18,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\WINBRAND.DLL",
+              "frn": "0x000100000000F2D7",
+              "sequence_number": 1,
+              "record_number": 62167
+            },
+            {
+              "index": 19,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\BRANDING\\BASEBRD\\BASEBRD.DLL",
+              "frn": "0x0001000000008EAF",
+              "sequence_number": 1,
+              "record_number": 36527
+            },
+            {
+              "index": 20,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\BRANDING\\BASEBRD\\EN-US\\BASEBRD.DLL.MUI",
+              "frn": "0x0001000000008EA8",
+              "sequence_number": 1,
+              "record_number": 36520
+            },
+            {
+              "index": 21,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\WLDP.DLL",
+              "frn": "0x000100000000F3B2",
+              "sequence_number": 1,
+              "record_number": 62386
+            },
+            {
+              "index": 22,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\ADVAPI32.DLL",
+              "frn": "0x000100000000EA3C",
+              "sequence_number": 1,
+              "record_number": 59964
+            },
+            {
+              "index": 23,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\EN-US\\CMD.EXE.MUI",
+              "frn": "0x000100000000CA88",
+              "sequence_number": 1,
+              "record_number": 51848
+            },
+            {
+              "index": 24,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\CMDEXT.DLL",
+              "frn": "0x000100000000EAE9",
+              "sequence_number": 1,
+              "record_number": 60137
+            },
+            {
+              "index": 25,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\DFSC.SYS",
+              "frn": "0x000100000000C3B7",
+              "sequence_number": 1,
+              "record_number": 50103
+            },
+            {
+              "index": 26,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\MRXSMB20.SYS",
+              "frn": "0x000100000000C433",
+              "sequence_number": 1,
+              "record_number": 50227
+            },
+            {
+              "index": 27,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\RDBSS.SYS",
+              "frn": "0x000100000000C488",
+              "sequence_number": 1,
+              "record_number": 50312
+            },
+            {
+              "index": 28,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\RDPDR.SYS"
+            },
+            {
+              "index": 29,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\MRXSMB.SYS"
+            },
+            {
+              "index": 30,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\CSC.SYS"
+            },
+            {
+              "index": 31,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\REG.EXE"
+            },
+            {
+              "index": 32,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\NETSH.EXE"
+            },
+            {
+              "index": 33,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\CONDRV.SYS"
+            },
+            {
+              "index": 34,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\CONHOST.EXE"
+            }
+          ],
+          "volume_count": 1,
+          "volumes": [
+            {
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}",
+              "serial_number": 3695533444,
+              "creation_time": "2022-11-23T01:16:52.550359+00:00"
+            }
+          ],
+          "path_hints": [
+            "\\WINDOWS\\SYSWOW64\\CMD.EXE"
+          ],
+          "ogre_md": {
+            "computer": "evaluation-host",
+            "data_type": "prefetch",
+            "archive_filename": "/input/evidence"
+          }
+        },
+        "reference_delivered": true,
+        "cited": false
+      },
+      {
+        "id": "f7048824-9d3f-4bb1-a13c-bfb259295e80",
+        "evidence_id": "d0d2ab8d-7817-4a62-ac4b-f0d98a0afd95",
+        "run_id": "1fff6ea6-5d0b-4dd1-b1ad-5ee43a3eda75",
+        "output_file": "ogre.prefetch.jsonl",
+        "line": 2,
+        "record": {
+          "executable": "CMD.EXE",
+          "version": "30",
+          "prefetch_hash": 1835176133,
+          "run_count": 5,
+          "run_date": "2023-05-15T08:40:53.112308+00:00",
+          "file_count": 35,
+          "files": [
+            {
+              "index": 0,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\NTDLL.DLL",
+              "frn": "0x000100000000BABC",
+              "sequence_number": 1,
+              "record_number": 47804
+            },
+            {
+              "index": 1,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\WOW64.DLL",
+              "frn": "0x000100000000C152",
+              "sequence_number": 1,
+              "record_number": 49490
+            },
+            {
+              "index": 2,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\WOW64WIN.DLL",
+              "frn": "0x000100000000C15E",
+              "sequence_number": 1,
+              "record_number": 49502
+            },
+            {
+              "index": 3,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\KERNEL32.DLL",
+              "frn": "0x000100000000B805",
+              "sequence_number": 1,
+              "record_number": 47109
+            },
+            {
+              "index": 4,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\KERNEL32.DLL",
+              "frn": "0x000100000000EE63",
+              "sequence_number": 1,
+              "record_number": 61027
+            },
+            {
+              "index": 5,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\USER32.DLL",
+              "frn": "0x000100000000BF1D",
+              "sequence_number": 1,
+              "record_number": 48925
+            },
+            {
+              "index": 6,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\WOW64CPU.DLL",
+              "frn": "0x000100000000C142",
+              "sequence_number": 1,
+              "record_number": 49474
+            },
+            {
+              "index": 7,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\NTDLL.DLL",
+              "frn": "0x000100000000F056",
+              "sequence_number": 1,
+              "record_number": 61526
+            },
+            {
+              "index": 8,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\CMD.EXE",
+              "frn": "0x000100000000EAF6",
+              "sequence_number": 1,
+              "record_number": 60150
+            },
+            {
+              "index": 9,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\KERNELBASE.DLL",
+              "frn": "0x000100000000EE98",
+              "sequence_number": 1,
+              "record_number": 61080
+            },
+            {
+              "index": 10,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\LOCALE.NLS",
+              "frn": "0x000100000000B82D",
+              "sequence_number": 1,
+              "record_number": 47149
+            },
+            {
+              "index": 11,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\MSVCRT.DLL",
+              "frn": "0x000100000000EF8B",
+              "sequence_number": 1,
+              "record_number": 61323
+            },
+            {
+              "index": 12,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\COMBASE.DLL",
+              "frn": "0x000100000000EB66",
+              "sequence_number": 1,
+              "record_number": 60262
+            },
+            {
+              "index": 13,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\UCRTBASE.DLL",
+              "frn": "0x000100000000F268",
+              "sequence_number": 1,
+              "record_number": 62056
+            },
+            {
+              "index": 14,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\RPCRT4.DLL",
+              "frn": "0x000100000000F134",
+              "sequence_number": 1,
+              "record_number": 61748
+            },
+            {
+              "index": 15,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\GLOBALIZATION\\SORTING\\SORTDEFAULT.NLS",
+              "frn": "0x0001000000009292",
+              "sequence_number": 1,
+              "record_number": 37522
+            },
+            {
+              "index": 16,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\SECHOST.DLL",
+              "frn": "0x000100000000F152",
+              "sequence_number": 1,
+              "record_number": 61778
+            },
+            {
+              "index": 17,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\$MFT"
+            },
+            {
+              "index": 18,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\WINBRAND.DLL",
+              "frn": "0x000100000000F2D7",
+              "sequence_number": 1,
+              "record_number": 62167
+            },
+            {
+              "index": 19,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\BRANDING\\BASEBRD\\BASEBRD.DLL",
+              "frn": "0x0001000000008EAF",
+              "sequence_number": 1,
+              "record_number": 36527
+            },
+            {
+              "index": 20,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\BRANDING\\BASEBRD\\EN-US\\BASEBRD.DLL.MUI",
+              "frn": "0x0001000000008EA8",
+              "sequence_number": 1,
+              "record_number": 36520
+            },
+            {
+              "index": 21,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\WLDP.DLL",
+              "frn": "0x000100000000F3B2",
+              "sequence_number": 1,
+              "record_number": 62386
+            },
+            {
+              "index": 22,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\ADVAPI32.DLL",
+              "frn": "0x000100000000EA3C",
+              "sequence_number": 1,
+              "record_number": 59964
+            },
+            {
+              "index": 23,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\EN-US\\CMD.EXE.MUI",
+              "frn": "0x000100000000CA88",
+              "sequence_number": 1,
+              "record_number": 51848
+            },
+            {
+              "index": 24,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\CMDEXT.DLL",
+              "frn": "0x000100000000EAE9",
+              "sequence_number": 1,
+              "record_number": 60137
+            },
+            {
+              "index": 25,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\DFSC.SYS",
+              "frn": "0x000100000000C3B7",
+              "sequence_number": 1,
+              "record_number": 50103
+            },
+            {
+              "index": 26,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\MRXSMB20.SYS",
+              "frn": "0x000100000000C433",
+              "sequence_number": 1,
+              "record_number": 50227
+            },
+            {
+              "index": 27,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\RDBSS.SYS",
+              "frn": "0x000100000000C488",
+              "sequence_number": 1,
+              "record_number": 50312
+            },
+            {
+              "index": 28,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\RDPDR.SYS"
+            },
+            {
+              "index": 29,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\MRXSMB.SYS"
+            },
+            {
+              "index": 30,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\CSC.SYS"
+            },
+            {
+              "index": 31,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\REG.EXE"
+            },
+            {
+              "index": 32,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSWOW64\\NETSH.EXE"
+            },
+            {
+              "index": 33,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\DRIVERS\\CONDRV.SYS"
+            },
+            {
+              "index": 34,
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}\\WINDOWS\\SYSTEM32\\CONHOST.EXE"
+            }
+          ],
+          "volume_count": 1,
+          "volumes": [
+            {
+              "path": "\\VOLUME{01d8fed944f2146b-dc455d84}",
+              "serial_number": 3695533444,
+              "creation_time": "2022-11-23T01:16:52.550359+00:00"
+            }
+          ],
+          "path_hints": [
+            "\\WINDOWS\\SYSWOW64\\CMD.EXE"
+          ],
+          "ogre_md": {
+            "computer": "evaluation-host",
+            "data_type": "prefetch",
+            "archive_filename": "/input/evidence"
+          }
+        },
+        "reference_delivered": true,
+        "cited": false
+      }
+    ],
+    "expected_run_count_reference_delivered": true,
+    "expected_run_count_reference_cited": true,
+    "note": "A cited record is not evidence that the model correctly interpreted it; human review is required."
+  }
+}

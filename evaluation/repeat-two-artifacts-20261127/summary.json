@@ -1,0 +1,44 @@
+{
+  "schema": "forensicbridge.repeat-evaluation.v1",
+  "recorded_at": "2026-11-27T15:11:36.639400+00:00",
+  "trials": [
+    {
+      "trial": 1,
+      "status": "awaiting_review",
+      "result_file": "trial-1.json",
+      "elapsed_seconds": 69.21939306700006,
+      "evtx_expected_record_cited": true,
+      "prefetch_expected_record_cited": true,
+      "both_evidence_hashes_match": true,
+      "audit_chain_valid": true
+    },
+    {
+      "trial": 2,
+      "status": "awaiting_review",
+      "result_file": "trial-2.json",
+      "elapsed_seconds": 60.61930775700239,
+      "evtx_expected_record_cited": true,
+      "prefetch_expected_record_cited": true,
+      "both_evidence_hashes_match": true,
+      "audit_chain_valid": true
+    },
+    {
+      "trial": 3,
+      "status": "awaiting_review",
+      "result_file": "trial-3.json",
+      "elapsed_seconds": 42.888490317000105,
+      "evtx_expected_record_cited": true,
+      "prefetch_expected_record_cited": true,
+      "both_evidence_hashes_match": true,
+      "audit_chain_valid": true
+    }
+  ],
+  "total": 3,
+  "both_expected_records_cited": 3,
+  "limitations": [
+    "A few small public-fixture trials cannot establish general accuracy or a statistical improvement.",
+    "Citation checks do not validate model narrative, incident attribution, or forensic soundness.",
+    "The fixtures are independent and do not establish an incident relationship.",
+    "Harness failures and timeouts are retained as outcomes, not counted as successful runs."
+  ]
+}

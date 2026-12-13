@@ -1,0 +1,106 @@
+{
+  "schema": "forensicbridge.fixture-evaluation.v1",
+  "recorded_at": "2026-11-27T09:09:53.841589+00:00",
+  "fixture_sha256": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab",
+  "ground_truth": {
+    "event_record_id": 1,
+    "event_id": 403,
+    "timestamp": "2016-04-26T21:30:13.520562+00:00",
+    "record_count": 123
+  },
+  "environment": {
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpu_count": 8,
+    "image": "sha256:f311734f09dad6a389d08ec97671d5d131b3ac6e1d795e99c442eb3300b0de7f"
+  },
+  "direct_cli": [
+    {
+      "seconds": 0.4672034929999427,
+      "record_count": 123,
+      "expected_record_found": true,
+      "expected_count_met": true,
+      "source_hash_unchanged": true
+    },
+    {
+      "seconds": 0.440167282999937,
+      "record_count": 123,
+      "expected_record_found": true,
+      "expected_count_met": true,
+      "source_hash_unchanged": true
+    },
+    {
+      "seconds": 0.4449314069997854,
+      "record_count": 123,
+      "expected_record_found": true,
+      "expected_count_met": true,
+      "source_hash_unchanged": true
+    }
+  ],
+  "mcp": [
+    {
+      "seconds": 2.834167776000868,
+      "tools_discovered": 22,
+      "tool_calls": 2,
+      "parser_status": "completed",
+      "parser_record_count": 123,
+      "search_truncated": false,
+      "all_records_traceable": true,
+      "record_count": 123,
+      "expected_record_found": true,
+      "expected_count_met": true,
+      "evidence_hash_match": true
+    },
+    {
+      "seconds": 2.7805433529993024,
+      "tools_discovered": 22,
+      "tool_calls": 2,
+      "parser_status": "completed",
+      "parser_record_count": 123,
+      "search_truncated": false,
+      "all_records_traceable": true,
+      "record_count": 123,
+      "expected_record_found": true,
+      "expected_count_met": true,
+      "evidence_hash_match": true
+    },
+    {
+      "seconds": 2.772412063000047,
+      "tools_discovered": 22,
+      "tool_calls": 2,
+      "parser_status": "completed",
+      "parser_record_count": 123,
+      "search_truncated": false,
+      "all_records_traceable": true,
+      "record_count": 123,
+      "expected_record_found": true,
+      "expected_count_met": true,
+      "evidence_hash_match": true
+    }
+  ],
+  "security_probes": {
+    "unsupported_parser_rejected": true,
+    "host_metacharacters_rejected": true,
+    "cross_case_evidence_rejected": true
+  },
+  "model": {
+    "status": "not_run",
+    "reason": "External data transfer not authorized"
+  },
+  "limitations": [
+    "Automated direct CLI is not a timed human investigation.",
+    "One public fixture and one known record cannot establish general forensic accuracy.",
+    "Timing is environment-dependent and excludes setup and evidence registration.",
+    "No claim of performance improvement is made.",
+    "Hash matching is not proof of complete forensic soundness.",
+    "Security probes exercise three rejection cases only; prompt-injection resilience and comprehensive security are not established."
+  ],
+  "audit_chain": {
+    "valid": true,
+    "entries_checked": 30,
+    "head_hash": "f9a791710a32c2a83de53bdae10e1e90f5385bfc81e08644bccd8069af28ffa2",
+    "checkpoint_match": null,
+    "limitation": "An independently protected checkpoint detects changes only through its recorded sequence; later truncation remains undetectable."
+  },
+  "fixture_hash_after": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab"
+}

@@ -1,0 +1,27 @@
+{
+  "status": "awaiting_review",
+  "source_ground_truth_verified": true,
+  "finding": {
+    "id": "902c3a78-ef09-4b4b-a837-61fd4ee42edb",
+    "review": "pending",
+    "narrative": "The cited parsed event has record number 1, event ID 403 and timestamp 2016-04-26T21:30:13.520562+00:00.",
+    "record_references": [
+      {
+        "record_id": "9fe8e43a-183a-45e3-9fe1-2045b23185ee",
+        "role": "supporting",
+        "note": "",
+        "evidence_id": "dc623dc7-9f02-4e8f-9c84-29d37be10bbe",
+        "run_id": "188cf33e-99d2-4537-beaa-f13b35291a00",
+        "data_type": "windows_events",
+        "output_file": "ogre.windows_events.jsonl",
+        "line": 1
+      }
+    ]
+  },
+  "report_review": "pending",
+  "report_includes_finding": true,
+  "audit_valid": true,
+  "limitations": [
+    "This review checks three ground-truth fields in one public fixture, not the full original AI narrative."
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "forensicbridge.api-investigation.v1",
+  "recorded_at": "2026-11-27T10:30:18.325257+00:00",
+  "fixture_sha256": "0c7c258dd3c8c79362ec6b94e472c7fd74abb5133266a7823e0c3607876ebfab",
+  "elapsed_seconds": 32.13468178900075,
+  "status": "limit_reached",
+  "error": null,
+  "summary": "Investigation stopped at the configured step limit; further human review is required.",
+  "agent_assessment": {
+    "tool_requests": [
+      {
+        "tool": "list_case_evidence",
+        "purpose": "planning inventory"
+      },
+      {
+        "tool": "verify_evidence",
+        "purpose": "model request"
+      },
+      {
+        "tool": "list_processing_runs",
+        "purpose": "model request"
+      },
+      {
+        "tool": "process_ogre",
+        "purpose": "model request"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request"
+      },
+      {
+        "tool": "search_artifact_records",
+        "purpose": "model request"
+      }
+    ],
+    "successful_parser_calls": 1,
+    "tool_rejections": 0,
+    "candidate_findings": 0,
+    "rejected_findings": 0,
+    "expected_record_reference_delivered": true,
+    "expected_record_cited_in_candidate": false,
+    "review_candidates": [],
+    "review_records": [],
+    "note": "Citation is not proof that the narrative is accurate or supported; human review is required."
+  },
+  "report_review": "pending",
+  "report_includes_run": true,
+  "report_includes_candidate": false,
+  "json_export_matches_run": true,
+  "pdf_contains_run_id": true,
+  "pdf_bytes": 88480,
+  "evidence_hash_match": true,
+  "audit_chain_valid": true,
+  "limitations": [
+    "A single public fixture does not establish general accuracy or reliability.",
+    "The API is exercised in process using ASGI, not through a browser or network server.",
+    "The report and candidate remain pending human review; a citation does not establish correctness.",
+    "Measurements include different work than previous direct or MCP-only trials."
+  ]
+}

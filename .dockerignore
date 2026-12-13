@@ -1,0 +1,11 @@
+*
+!pyproject.toml
+!backend/
+!backend/**
+!frontend/
+!frontend/dist/
+!frontend/dist/**
+!docker/
+!docker/App.Dockerfile
+**/__pycache__/
+**/*.pyc
