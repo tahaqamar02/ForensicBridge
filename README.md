@@ -1,43 +1,184 @@
-# ForensicBridge (in development)
+# ForensicBridge
 
-ForensicBridge is being developed as a DFIR-OGRE-based investigation platform. **It is not yet ready for operational evidence.** The MCP server, agent and frontend are incomplete. Fixture-validated DFIR-OGRE parser paths, deterministic timelines, and limited candidate correlations are available when the restricted native worker image is configured. See [progress](docs/PROGRESS.md), [capabilities](docs/CAPABILITIES.md) and [security notes](docs/SECURITY-NOTES.md).
+**A local digital-forensics (DFIR) investigation platform.** You give it a Windows
+evidence file; it safely parses it with the trusted **DFIR-OGRE** engine, builds a
+timeline, finds connections, keeps a tamper-evident audit trail, and lets an optional
+AI assistant help — all running privately on your own machine (`127.0.0.1` only).
 
-## Current development API
+> ⚠️ **For authorized / educational use on synthetic or authorized test material only.**
+> It is not certified for real operational or courtroom evidence.
 
-Python 3.11 or later is required (3.12 is used and verified). On Linux, create a local environment with `python3 -m venv .venv` and install with `.venv/bin/python -m pip install '.[test]'` (omit `[test]` if the test dependencies are not needed). For a reproducible, fully pinned install that matches the verified test environment, instead run `.venv/bin/python -m pip install -r requirements.lock` followed by `.venv/bin/python -m pip install -e . --no-deps`; `requirements.lock` records the exact transitive versions under which the full suite passes. Configure a strong secret of at least 32 characters in the `FORENSICBRIDGE_API_TOKEN` environment variable, optionally set `FORENSICBRIDGE_DATA_DIR`, then run `.venv/bin/python -m forensicbridge`. The API binds only to `127.0.0.1:8765` and requires `Authorization: Bearer <token>`. Do not place the token in URLs, source files, or shared logs. This shared token is for a trusted local operator; it is not user identity or case authorization.
+![Dashboard](1.png)
 
-Run the unit and direct ASGI tests with `python -m unittest discover -s tests -v` in an environment with the package dependencies installed. Tests run on temporary synthetic files. The engine setup and fixture verification scripts are separate; see the capability inventory for the specific validated fixtures and integration limits.
+---
 
-## Local web application
+## ✨ What it does
 
-Build the interface with `npm ci` and `npm run build` in `frontend/`, then run `scripts/run-local.sh` from the checkout after setting `FORENSICBRIDGE_API_TOKEN`. The launcher uses `FORENSICBRIDGE_PYTHON` if set, otherwise the checkout's `.venv/bin/python` if present, and otherwise `python3` on PATH. It serves the built interface and API at `http://127.0.0.1:8765/`. On first use, create a local investigator account from the sign-in page (Create an account), then sign in; the browser keeps the returned session token in session storage for that tab. User accounts are a local single-operator convenience and do not add per-user case authorization — every account, like the shared operator token, can reach all cases in the data directory. The `FORENSICBRIDGE_API_TOKEN` operator secret is still required to start the server and remains valid for the MCP server, the agent and scripts; it is no longer entered in the browser. The public interface shell and static assets contain no case data; API requests require the bearer token. Do not expose the loopback listener through an untrusted proxy. Configure the optional native image as described in [docs/OGRE.md](docs/OGRE.md).
+- **Case management** — organize investigations, evidence, hosts, notes and findings.
+- **Real parsing** — DFIR-OGRE (by ANSSI) reads Windows artifacts (EVTX, Prefetch, SRUM,
+  registry, browser history, NTFS/ORC) inside a **locked-down Docker sandbox**.
+- **Built-in parsers** — network captures (pcap), raw disk images (MBR/GPT), Windows
+  shortcuts (LNK) and memory images — no engine image required.
+- **Integrity** — every file is SHA-256 hashed; a **tamper-evident audit chain** records
+  every action.
+- **Analysis** — chronological timelines, cross-artifact correlation, and a Windows
+  logon brute-force review.
+- **AI agent** — an optional, bounded assistant (NVIDIA Nemotron by default) that
+  investigates under strict human control; every finding requires review.
+- **Reporting** — immutable report snapshots exported as PDF / JSON / CSV.
+- **MCP server** — a safe, fixed menu of 23 tools for automation and external clients.
+- **Accounts** — local user registration & login.
 
-When launching an installed package outside the checkout, set `FORENSICBRIDGE_UI_DIR` to the absolute path of a trusted frontend build containing `index.html` and `assets/`; the Python wheel does not bundle the frontend. Without a configured or discoverable checkout build, the process serves only the API. `FORENSICBRIDGE_PORT` changes the loopback port. For frontend development, `npm run dev` in `frontend/` still provides the Vite preview and proxies API calls to port 8765.
+A full, beginner-friendly explanation is in **[docs/PROJECT-GUIDE.md](docs/PROJECT-GUIDE.md)**
+(and as a PDF: `docs/ForensicBridge-Guide.pdf`).
 
-On Linux, `python3 scripts/run-private-local.py` is an alternative launcher that creates or reuses an owner-only application token at `~/.config/forensicbridge/local-api-token`, then starts the same loopback server. Open that file locally to enter the token in the browser; do not post it or the NVIDIA key in chat. Set `FORENSICBRIDGE_OGRE_IMAGE` to the trusted local worker image ID before launching to enable parser processing. The application token is separate from the NVIDIA model key. The launcher refuses an unsafe existing token file or directory and does not overwrite it.
+---
 
-The interface connects case and evidence management, fixture-validated parsing, artifact and timeline review, reporting, audit, MCP discovery and a bounded investigation agent. Some workflows and validation remain incomplete. The frontend is not yet a complete implementation of the supplied designs or workflows.
+## 🧰 Prerequisites
 
-The authenticated `GET /api/reports/metrics` endpoint returns `total_exports`, `exports_last_7_days`, `last_exported_at`, and a scope note. Counts include recorded `report.exported` audit entries across cases in the configured local data directory. The seven-day window uses UTC; verify the audit chain separately through the audit verification endpoint. Interactive OpenAPI documentation is disabled on the local API.
+- **Linux** (or **Windows + WSL2**)
+- **Python 3.11+** (3.12 recommended)
+- **Node.js 18+** (20 recommended) and npm
+- **Docker** running (needed for the DFIR-OGRE parser sandbox; `docker ps` must work)
+- **git**
 
-The authenticated `GET /api/dashboard/activity` endpoint returns up to five recent case events from active cases, newest first. It selects substantive case, evidence, parser, investigation, finding and report actions from the audit log, excluding system and MCP tool-call noise. This is an activity overview, not a reconstructed evidence timeline.
+---
 
-The authenticated `GET /api/search?q=...` endpoint searches case titles/descriptions/IDs, evidence metadata, and indexed records from completed parser runs. Queries must contain 2–100 printable characters; it returns at most five matches for each category and does not return raw artifact JSON. Matching is ASCII case-insensitive substring matching. The header search opens the matching case, evidence item, or source record. Like the other local APIs, its shared bearer token grants access to all cases in the data directory.
+## 🚀 Setup & run (step by step)
 
-The full route and request-schema inventory is in the [offline API reference](docs/API.md). The live interactive documentation routes are disabled.
+### 1. Clone the repository
+```bash
+git clone https://github.com/tahaqamar02/ForensicBridge.git
+cd ForensicBridge
+```
 
-The development MCP server and its current limitations are described in [docs/MCP.md](docs/MCP.md).
+### 2. Set up the Python backend
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.lock
+.venv/bin/python -m pip install -e . --no-deps
+```
+(`requirements.lock` pins the exact versions the test suite passes with. Alternatively,
+`.venv/bin/python -m pip install '.[test]'` installs from the range specs.)
 
-A preliminary, explicitly authorized MCP-client agent is described in [docs/AGENT.md](docs/AGENT.md). It can request specifically approved native parser operations, but cannot yet complete the full investigation workflow.
+### 3. Build the web interface
+```bash
+cd frontend
+npm ci
+npm run build
+cd ..
+```
 
-Experimental SRUM setup, scope, and limitations are documented in [docs/SRUM.md](docs/SRUM.md).
+### 4. (Optional) Build the DFIR-OGRE parser engine
+The engine runs inside a restricted Docker image. See **[docs/OGRE.md](docs/OGRE.md)** for
+the full build steps (it uses the pinned ANSSI checkouts and `docker/OGRE.Dockerfile`).
+After building, note the image ID and set it before launch:
+```bash
+export FORENSICBRIDGE_OGRE_IMAGE=sha256:<your-ogre-worker-image-id>
+export FORENSICBRIDGE_SRUM_IMAGE=sha256:<your-srum-worker-image-id>   # optional
+```
+> **You can skip this step to start.** Without the engine image, DFIR-OGRE parsing is
+> disabled, but case/evidence management and the built-in parsers (pcap, disk image,
+> lnk, memory) still work fully.
 
-Native CLI worker setup and its validated scope are documented in [docs/OGRE.md](docs/OGRE.md).
+### 5. (Optional) Enable the AI assistant
+Provide an NVIDIA API key either as an environment variable or an owner-only file:
+```bash
+export NVIDIA_API_KEY=<your-key>
+# or save it to:  ~/.config/forensicbridge/nvidia-api-key   (chmod 600)
+```
+Everything except the AI agent works without a key.
 
-For local container deployment, see [docs/DOCKER.md](docs/DOCKER.md). This runs the application in Docker and uses the host Docker socket for restricted worker containers; the socket gives the application broad host-daemon control and is suitable only for a trusted local operator.
+### 6. Start the app
+```bash
+./start.sh          # runs in the foreground (press Ctrl+C to stop)
+# or
+./start.sh --bg     # runs in the background (stop later with ./stop.sh)
+```
+`start.sh` auto-generates and saves a local API token on first run
+(`~/.config/forensicbridge/local-api-token`) — nothing to configure.
 
-A limited fixture evaluation, including live NVIDIA and two-artifact trials, is documented in [evaluation/README.md](evaluation/README.md). It does not replace broader human evaluation, representative incident datasets or independent security assessment.
+### 7. Open it in your browser
+Go to **http://127.0.0.1:8765**, click **Create an account**, then sign in. You're ready.
 
-Evidence registration accepts an optional investigator-supplied acquisition SHA-256. Evidence Explorer shows whether it matches the registration hash and preserves conflicting or corrected claims in an append-only history. Use **Verify** separately to hash the currently stored evidence. Hash claims and custody information are operator statements, not independently authenticated acquisition records.
+### 8. Stop the app
+```bash
+./stop.sh
+```
 
-Audit Logs supports case, system, action and text filters with sequence-based pagination. The authenticated `POST /api/audit/search` endpoint returns up to 200 entries per page and a `next_before` cursor. Its text and action matching are case-insensitive for ASCII characters. The legacy `GET /api/audit` returns at most the most recent 1,000 entries; use the search endpoint to reach older events. Search requests are read-only and are not appended to the audit chain.
+### Prefer to run it manually (without the script)?
+```bash
+export FORENSICBRIDGE_API_TOKEN="<a strong token of 32+ characters>"
+export FORENSICBRIDGE_UI_DIR="$(pwd)/frontend/dist"
+export FORENSICBRIDGE_OGRE_IMAGE=sha256:<your-ogre-image>   # optional
+PYTHONPATH="$(pwd)/backend" .venv/bin/python -m forensicbridge
+```
+
+---
+
+## 🧭 First investigation (quick tour)
+
+1. **Cases → New Case** — create an investigation.
+2. **Evidence** — upload a Windows artifact (e.g. a `.evtx` file); it's hashed on upload.
+3. **Artifacts** — pick the matching parser and run it, then read the parsed records.
+4. **Timeline** — see events in order and check the logon-sequence review.
+5. **Investigation** *(optional)* — give an objective + consent, let the AI help, then
+   review its findings.
+6. **Reports** — generate and export a PDF/JSON/CSV report.
+7. **Audit Logs** — verify the integrity chain.
+
+A complete 12-step manual is in **[docs/MANUAL.md](docs/MANUAL.md)** and the full guide.
+
+---
+
+## 🧪 Running the tests
+```bash
+PYTHONPATH="$(pwd)/backend" .venv/bin/python -m unittest discover -s tests -v
+```
+Tests run on temporary synthetic files. The native-engine tests additionally need the
+built worker images configured via the `FORENSICBRIDGE_TEST_*` environment variables
+(see `docs/PROGRESS.md` and `evaluation/`). The full suite passes **189 tests** with the
+engine images configured.
+
+---
+
+## 📁 Project structure
+```
+backend/forensicbridge/   Python/FastAPI server, parsers, MCP server, AI agent
+frontend/                 React + TypeScript web interface
+docker/                   Dockerfiles for the app and the restricted parser workers
+scripts/                  Engine setup, evaluation and helper scripts
+tests/                    Automated test suite
+docs/                     Documentation (guide, manual, API, agent, MCP, security…)
+evaluation/               Recorded evaluations incl. the ground-truth results
+start.sh / stop.sh        One-command launch / stop
+```
+
+---
+
+## 📚 Documentation
+- **[docs/PROJECT-GUIDE.md](docs/PROJECT-GUIDE.md)** — complete beginner-friendly guide (what it is, how everything works, every page & endpoint, full manual).
+- **[docs/MANUAL.md](docs/MANUAL.md)** — quick usage manual.
+- **[docs/AGENT.md](docs/AGENT.md)** — the AI investigation agent.
+- **[docs/MCP.md](docs/MCP.md)** — the MCP server.
+- **[docs/OGRE.md](docs/OGRE.md)** — building & configuring the DFIR-OGRE engine.
+- **[docs/CAPABILITIES.md](docs/CAPABILITIES.md)** — what's validated and supported.
+- **[docs/API.md](docs/API.md)** — full API reference.
+- **[docs/SECURITY-NOTES.md](docs/SECURITY-NOTES.md)** — security model & caveats.
+- **[docs/PROGRESS.md](docs/PROGRESS.md)** — development history.
+
+---
+
+## 🔒 Security & limitations (please read)
+- Runs **loopback-only** (`127.0.0.1`); do not expose it through an untrusted proxy.
+- A hash match proves the **bytes** are unchanged, not that evidence was collected
+  correctly — that remains the investigator's responsibility.
+- **AI output always requires human review**; it is a helper, not an investigator.
+- All accounts currently see all cases (no per-user case authorization yet).
+- The parser sandbox is process/container-isolated but not a full OS security sandbox —
+  use **trusted or synthetic** material only.
+- Not independently security-reviewed; **not for real operational evidence.**
+
+---
+
+*Built as a 7th-semester Digital Forensics project.*
