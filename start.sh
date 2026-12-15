@@ -25,7 +25,13 @@ if [ -z "${FORENSICBRIDGE_API_TOKEN:-}" ]; then
 fi
 
 # Restricted DFIR-OGRE / SRUM worker image IDs (local to your Docker daemon).
-# Set these to your own built images; parsing is disabled if they are left empty.
+# These are machine-specific, so they are kept in a local, untracked config file
+# (~/.config/forensicbridge/engine.env) instead of in this repo. If that file exists
+# it is loaded; you can also just export the two variables yourself before running.
+# Parsing with the OGRE engine is disabled if the OGRE image is left empty (the
+# built-in pcap/disk/lnk/memory parsers still work).
+ENGINE_ENV="$HOME/.config/forensicbridge/engine.env"
+[ -f "$ENGINE_ENV" ] && . "$ENGINE_ENV"
 export FORENSICBRIDGE_OGRE_IMAGE="${FORENSICBRIDGE_OGRE_IMAGE:-}"
 export FORENSICBRIDGE_SRUM_IMAGE="${FORENSICBRIDGE_SRUM_IMAGE:-}"
 
